@@ -605,6 +605,9 @@
                     <h4 class="font-bold text-blue-900 text-sm"><i class="fa-solid fa-file-arrow-down text-blue-600 mr-1"></i> Respaldo Manual Local (Backup)</h4>
                     <p class="text-xs text-blue-700">Exporta un archivo JSON de respaldo si no deseas usar la nube.</p>
                     <div class="flex gap-3 flex-wrap pt-1">
+                        <button type="button" onclick="cargarOficiales2026Directo()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg text-xs transition-colors shadow-sm flex items-center gap-2">
+                            <i class="fa-solid fa-database"></i> Cargar Datos Oficiales 2026 (171 pedidos)
+                        </button>
                         <button type="button" onclick="exportarDatos()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg text-xs transition-colors shadow-sm flex items-center gap-2">
                             <i class="fa-solid fa-download"></i> Descargar JSON Local
                         </button>
@@ -2444,6 +2447,25 @@
                     animation: { animateScale: true, animateRotate: true }
                 }
             });
+        }
+
+        function cargarOficiales2026Directo() {
+            if (!confirm("¿Cargar los 171 pedidos oficiales y las cuotas de 2026? Esto sobrescribirá los registros actuales de 2026 y actualizará la nube.")) return;
+            const ahora = Date.now();
+            const pedidosConUpd = datosOficiales2026.map(p => ({ ...p, upd: ahora }));
+            dbAnios["2026"] = {
+                metas: { ...metas2026Default },
+                configComision: { base: 2688000, tope: 4300800 },
+                pedidos: pedidosConUpd,
+                eliminados: {},
+                cfgUpd: ahora
+            };
+            anioActual = "2026";
+            localStorage.setItem('geovision_anio_activo', "2026");
+            guardarYRefrescar();
+            poblarSelectLandingAnios();
+            cerrarConfiguracion();
+            alert("¡Listo! Se cargaron los 171 pedidos oficiales de 2026 ($1.108.804.317).");
         }
 
         function exportarDatos() {
