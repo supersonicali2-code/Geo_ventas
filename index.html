@@ -47,9 +47,11 @@
             .bg-blue-50 { background-color: #eff6ff !important; border: 1px solid #bfdbfe !important; }
             .bg-slate-50 { background-color: #f8fafc !important; border: 1px solid #e2e8f0 !important; }
         }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans pb-16 flex flex-col min-h-screen">
+<body class="bg-slate-100 text-slate-800 font-sans pb-24 sm:pb-16 flex flex-col min-h-screen">
 
     <!-- ==================== VISTA 1: LANDING PAGE (INGRESO) ==================== -->
     <div id="viewLanding" class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-4">
@@ -131,6 +133,14 @@
                         <p class="text-sm font-bold text-slate-800">Ingeniero: <span id="printIngenieroNombre"></span></p>
                         <p class="text-xs text-slate-600">Año Activo: <span id="printAnioNombre">2026</span></p>
                     </div>
+                </div>
+            </div>
+
+            <!-- ==================== BARRA RÁPIDA DE MESES (MÓVIL Y ACCESO DIRECTO) ==================== -->
+            <div class="no-print bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-2">
+                <span class="text-[11px] font-black text-slate-400 uppercase px-2 hidden sm:inline">Mes:</span>
+                <div id="barraRapidaMeses" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1">
+                    <!-- Generado dinámicamente por JS -->
                 </div>
             </div>
 
@@ -324,44 +334,56 @@
                     </div>
                 </div>
 
-                <!-- Formulario y Tabla de Pedidos -->
+                <!-- Formulario y Lista/Tabla de Pedidos -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="no-print bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-fit" id="panelFormulario">
                         <h2 class="text-lg font-bold text-slate-700 border-b pb-2 mb-4">
                             <i class="fa-solid fa-pen-to-square text-green-500 mr-1"></i> Registrar / Editar Pedido
                         </h2>
                         <form id="formPedido" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-500 uppercase">ID Pedido / Factura</label>
-                                <input type="text" id="idPedido" required class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Ej. 7108">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 uppercase">ID Pedido / Factura</label>
+                                    <input type="text" id="idPedido" required class="w-full mt-1 p-2.5 border rounded-xl focus:ring-2 focus:ring-blue-400 outline-none font-semibold" placeholder="Ej. 7108">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 uppercase">Mes del Pedido</label>
+                                    <select id="mesPedidoForm" class="w-full mt-1 p-2.5 border rounded-xl focus:ring-2 focus:ring-blue-400 outline-none font-semibold bg-white"></select>
+                                </div>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-500 uppercase">Cliente / Integrador</label>
-                                <input type="text" id="cliente" required class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Nombre">
+                                <input type="text" id="cliente" required class="w-full mt-1 p-2.5 border rounded-xl focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Nombre del cliente">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-500 uppercase">Monto ($ COP)</label>
-                                <input type="number" id="monto" required class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Valor">
+                                <input type="number" id="monto" inputmode="numeric" required class="w-full mt-1 p-2.5 border rounded-xl focus:ring-2 focus:ring-blue-400 outline-none font-bold" placeholder="Valor sin puntos">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-500 uppercase">Estado</label>
-                                <select id="estado" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+                                <select id="estado" class="w-full mt-1 p-2.5 border rounded-xl focus:ring-2 focus:ring-blue-400 outline-none bg-white font-semibold">
                                     <option value="Facturado">Facturado (Venta efectiva)</option>
                                     <option value="Montado">Montado (Pendiente por facturar)</option>
                                 </select>
                             </div>
                             <div class="flex gap-2 pt-2">
-                                <button type="submit" id="btnGuardarPedido" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Guardar</button>
-                                <button type="button" id="btnCancelarEdicion" onclick="cancelarEdicion()" class="hidden w-1/3 bg-slate-500 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded-lg">Cancelar</button>
+                                <button type="submit" id="btnGuardarPedido" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl transition-colors shadow-sm">Guardar</button>
+                                <button type="button" id="btnCancelarEdicion" onclick="cancelarEdicion()" class="hidden w-1/3 bg-slate-500 hover:bg-slate-600 text-white font-bold py-2.5 px-4 rounded-xl">Cancelar</button>
                             </div>
                         </form>
                     </div>
 
                     <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                        <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
+                        <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
                             <h2 class="font-bold text-slate-700">Registros del Mes (<span id="contadorRegistros">0</span>)</h2>
+                            <button type="button" onclick="abrirModalVentaRapida(mesSeleccionado)" class="no-print sm:hidden bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm">
+                                <i class="fa-solid fa-plus"></i> Agregar
+                            </button>
                         </div>
-                        <div class="overflow-x-auto max-h-[450px]">
+                        <!-- Vista Tarjetas Táctiles para Móvil -->
+                        <div id="listaPedidosMobile" class="sm:hidden divide-y divide-slate-200 p-3 space-y-2.5 bg-slate-50/50"></div>
+                        <!-- Vista Tabla para Escritorio / Impresión -->
+                        <div class="hidden sm:block print:block overflow-x-auto max-h-[480px]">
                             <table class="w-full text-sm text-left text-slate-600">
                                 <thead class="text-xs text-slate-500 uppercase bg-slate-100 sticky top-0">
                                     <tr>
@@ -384,6 +406,79 @@
         <footer class="mt-auto py-4 text-center text-xs text-slate-400 font-medium border-t border-slate-200">
             Desarrollado por Robert E. Muriel A.
         </footer>
+    </div>
+
+    <!-- ==================== BOTÓN FLOTANTE DE ACCIÓN RÁPIDA (+ VENTA) ==================== -->
+    <button id="fabNuevaVenta" onclick="abrirModalVentaRapida()" class="no-print hidden fixed bottom-20 sm:bottom-6 right-5 z-40 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold px-4 py-3.5 rounded-full shadow-xl shadow-blue-600/40 flex items-center gap-2 transition-all cursor-pointer" title="Registrar Venta Rápida">
+        <i class="fa-solid fa-plus text-lg"></i>
+        <span class="text-sm">Nueva Venta</span>
+    </button>
+
+    <!-- ==================== BARRA INFERIOR MÓVIL (BOTTOM NAV) ==================== -->
+    <div id="mobileBottomNav" class="no-print hidden sm:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-900 text-slate-300 border-t border-slate-800 grid grid-cols-3 h-16 shadow-2xl">
+        <button onclick="irAVistaPrincipal()" id="navMobileMain" class="flex flex-col items-center justify-center gap-1 text-xs font-bold text-blue-400">
+            <i class="fa-solid fa-chart-pie text-base"></i>
+            <span>Resumen</span>
+        </button>
+        <button onclick="irAMesActualRapido()" id="navMobileMes" class="flex flex-col items-center justify-center gap-1 text-xs font-bold hover:text-white">
+            <i class="fa-solid fa-calendar-day text-base"></i>
+            <span>Mes Actual</span>
+        </button>
+        <button onclick="abrirReporteActualRapido()" id="navMobileReporte" class="flex flex-col items-center justify-center gap-1 text-xs font-bold hover:text-white">
+            <i class="fa-solid fa-file-contract text-base"></i>
+            <span>Reporte</span>
+        </button>
+    </div>
+
+    <!-- ==================== MODAL VENTA RÁPIDA (1 TOQUE DESDE CUALQUIER VISTA) ==================== -->
+    <div id="modalVentaRapida" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex justify-center items-end sm:items-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden animate-fade-in">
+            <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-bolt text-yellow-400"></i> Registro Rápido de Venta</h3>
+                <button onclick="cerrarModalVentaRapida()" class="text-slate-400 hover:text-white text-xl p-1"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="formVentaRapida" class="p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase">Mes</label>
+                        <select id="rapidoMes" class="w-full mt-1 p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-bold text-slate-800 bg-slate-50"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase">ID Pedido / Factura</label>
+                        <input type="text" id="rapidoId" required class="w-full mt-1 p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-bold uppercase" placeholder="Ej. 7120">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase">Cliente / Integrador</label>
+                    <input type="text" id="rapidoCliente" required class="w-full mt-1 p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-semibold" placeholder="Nombre del cliente">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase">Monto ($ COP)</label>
+                    <input type="number" id="rapidoMonto" inputmode="numeric" required class="w-full mt-1 p-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none font-black text-lg text-slate-800" placeholder="Ej. 15000000">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase">Estado</label>
+                    <div class="grid grid-cols-2 gap-2 mt-1">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="rapidoEstado" value="Facturado" checked class="peer hidden">
+                            <div class="p-3 text-center rounded-xl border-2 border-slate-200 peer-checked:border-green-600 peer-checked:bg-green-50 peer-checked:text-green-800 font-bold text-xs transition-all">
+                                <i class="fa-solid fa-circle-check mr-1"></i> Facturado
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="rapidoEstado" value="Montado" class="peer hidden">
+                            <div class="p-3 text-center rounded-xl border-2 border-slate-200 peer-checked:border-yellow-500 peer-checked:bg-yellow-50 peer-checked:text-yellow-800 font-bold text-xs transition-all">
+                                <i class="fa-solid fa-clock mr-1"></i> Montado
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="cerrarModalVentaRapida()" class="w-1/3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 rounded-xl text-sm">Cancelar</button>
+                    <button type="submit" class="w-2/3 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm shadow-lg shadow-blue-600/30">Guardar Venta</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <!-- ==================== MODAL REPORTE EJECUTIVO AISLADO ==================== -->
@@ -572,7 +667,7 @@
         const GIST_FILENAME = "ventas_geovision.json";
         let vistaActual = "main";
         let trimestreSeleccionado = 1;
-        let mesSeleccionado = 8;
+        let mesSeleccionado = new Date().getMonth() + 1;
         let pedidoEditandoId = null;
         let chartInstances = {};
 
@@ -828,16 +923,100 @@
             if (ingenieroActual) {
                 document.getElementById('viewLanding').classList.add('hidden');
                 document.getElementById('viewApp').classList.remove('hidden');
+                document.getElementById('fabNuevaVenta').classList.remove('hidden');
+                document.getElementById('mobileBottomNav').classList.remove('hidden');
                 document.getElementById('lblSaludoIngeniero').innerText = `| ${ingenieroActual}`;
                 document.getElementById('printIngenieroNombre').innerText = ingenieroActual;
                 document.querySelectorAll('.printIngenieroModal').forEach(el => el.innerText = ingenieroActual);
+                poblarSelectoresMes();
                 actualizarSistema();
             } else {
                 document.getElementById('viewLanding').classList.remove('hidden');
                 document.getElementById('viewApp').classList.add('hidden');
+                document.getElementById('fabNuevaVenta').classList.add('hidden');
+                document.getElementById('mobileBottomNav').classList.add('hidden');
                 poblarSelectLandingAnios();
             }
         }
+
+        function poblarSelectoresMes() {
+            ['rapidoMes', 'mesPedidoForm'].forEach(id => {
+                const sel = document.getElementById(id);
+                if (!sel) return;
+                sel.innerHTML = '';
+                mesesNombres.forEach((nombre, idx) => sel.add(new Option(nombre, idx + 1)));
+            });
+        }
+
+        function renderizarBarraRapidaMeses() {
+            const cont = document.getElementById('barraRapidaMeses');
+            if (!cont) return;
+            const mesActualCalendario = new Date().getMonth() + 1;
+            cont.innerHTML = mesesNombres.map((nombre, idx) => {
+                const m = idx + 1;
+                const activo = (vistaActual === 'month' && mesSeleccionado === m);
+                const esHoy = (m === mesActualCalendario);
+                const clases = activo
+                    ? 'bg-blue-600 text-white shadow-sm ring-2 ring-blue-300'
+                    : esHoy
+                        ? 'bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+                return `<button type="button" onclick="verMes(${m})" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex-shrink-0 ${clases}">${nombre.substring(0, 3)}${esHoy && !activo ? ' •' : ''}</button>`;
+            }).join('');
+        }
+
+        function irAMesActualRapido() {
+            const m = vistaActual === 'month' ? mesSeleccionado : (new Date().getMonth() + 1);
+            verMes(m);
+        }
+
+        function abrirReporteActualRapido() {
+            if (vistaActual === 'month') abrirDetallePeriodo('mes', mesSeleccionado);
+            else if (vistaActual === 'quarter') abrirDetallePeriodo('trimestre', trimestreSeleccionado);
+            else abrirDetallePeriodo('anual');
+        }
+
+        function abrirModalVentaRapida(mesPreseleccionado) {
+            poblarSelectoresMes();
+            const mesDefault = mesPreseleccionado || (vistaActual === 'month' ? mesSeleccionado : (new Date().getMonth() + 1));
+            document.getElementById('rapidoMes').value = mesDefault;
+            document.getElementById('rapidoId').value = '';
+            document.getElementById('rapidoCliente').value = '';
+            document.getElementById('rapidoMonto').value = '';
+            document.querySelector('input[name="rapidoEstado"][value="Facturado"]').checked = true;
+            document.getElementById('modalVentaRapida').classList.remove('hidden');
+            setTimeout(() => document.getElementById('rapidoId').focus(), 100);
+        }
+
+        function cerrarModalVentaRapida() {
+            document.getElementById('modalVentaRapida').classList.add('hidden');
+        }
+
+        document.getElementById('formVentaRapida').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const datos = dbAnios[anioActual];
+            if (!datos) return;
+            const mesDestino = parseInt(document.getElementById('rapidoMes').value, 10) || (new Date().getMonth() + 1);
+            const num = document.getElementById('rapidoId').value.trim().toUpperCase();
+            const cli = document.getElementById('rapidoCliente').value.trim();
+            const mnt = parseFloat(document.getElementById('rapidoMonto').value);
+            const est = document.querySelector('input[name="rapidoEstado"]:checked').value;
+
+            datos.pedidos.push({
+                id: Date.now(),
+                numero: num,
+                cliente: cli,
+                monto: mnt,
+                mes: mesDestino,
+                estado: est,
+                upd: Date.now()
+            });
+            cerrarModalVentaRapida();
+            mesSeleccionado = mesDestino;
+            trimestreSeleccionado = Math.ceil(mesDestino / 3);
+            vistaActual = "month";
+            guardarYRefrescar();
+        });
 
         function poblarSelectLandingAnios() {
             const sel = document.getElementById('selectLandingAnio');
@@ -1120,8 +1299,16 @@
 
         function actualizarSistema() {
             poblarSelectAnioNav();
+            renderizarBarraRapidaMeses();
             document.getElementById('printAnioNombre').innerText = anioActual;
             document.querySelectorAll('.printAnioModal').forEach(el => el.innerText = anioActual);
+
+            const navMain = document.getElementById('navMobileMain');
+            const navMes = document.getElementById('navMobileMes');
+            if (navMain && navMes) {
+                navMain.className = `flex flex-col items-center justify-center gap-1 text-xs font-bold ${vistaActual === 'main' ? 'text-blue-400' : 'text-slate-400'}`;
+                navMes.className = `flex flex-col items-center justify-center gap-1 text-xs font-bold ${vistaActual === 'month' ? 'text-blue-400' : 'text-slate-400'}`;
+            }
 
             document.getElementById('subviewMain').classList.add('hidden');
             document.getElementById('subviewQuarter').classList.add('hidden');
@@ -1374,10 +1561,17 @@
             document.getElementById('contadorRegistros').innerText = pedidosMes.length;
             renderizarGraficoDona('chartMesKpi', cumpReal);
 
+            const selMesForm = document.getElementById('mesPedidoForm');
+            if (selMesForm && pedidoEditandoId === null) selMesForm.value = mesSeleccionado;
+
             const tbody = document.getElementById('tablaPedidos');
+            const listaMobile = document.getElementById('listaPedidosMobile');
             tbody.innerHTML = '';
+            if (listaMobile) listaMobile.innerHTML = '';
+
             if (pedidosMes.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-4 text-center text-slate-400">No hay registros para este mes.</td></tr>';
+                if (listaMobile) listaMobile.innerHTML = '<div class="py-8 text-center text-sm text-slate-400 font-medium">No hay registros para este mes.</div>';
             } else {
                 pedidosMes.forEach(p => {
                     let badge = p.estado === 'Facturado' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700';
@@ -1398,6 +1592,32 @@
                             </td>
                         </tr>
                     `;
+
+                    if (listaMobile) {
+                        const accionEstadoMobile = p.estado === 'Montado'
+                            ? `<button onclick="cambiarEstado(${p.id}, 'Facturado')" class="flex-1 bg-green-600 text-white py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1"><i class="fa-solid fa-check-double"></i> Facturar</button>`
+                            : `<button onclick="cambiarEstado(${p.id}, 'Montado')" class="flex-1 bg-slate-200 text-slate-700 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1"><i class="fa-solid fa-rotate-left"></i> A Montado</button>`;
+
+                        listaMobile.innerHTML += `
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-xs space-y-2.5">
+                                <div class="flex justify-between items-start gap-2">
+                                    <div>
+                                        <span class="text-xs font-black text-blue-600 bg-blue-50 px-2 py-0.5 rounded">#${esc(p.numero)}</span>
+                                        <h4 class="font-bold text-slate-800 text-sm mt-1">${esc(p.cliente)}</h4>
+                                    </div>
+                                    <span class="px-2.5 py-1 text-[11px] rounded-full font-bold ${badge}">${p.estado}</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-1 border-t border-slate-100">
+                                    <span class="text-base font-black text-slate-900">${formatoCOP.format(p.monto)}</span>
+                                </div>
+                                <div class="flex gap-2 pt-1">
+                                    ${accionEstadoMobile}
+                                    <button onclick="editarPedido(${p.id})" class="px-3 bg-indigo-50 text-indigo-700 border border-indigo-200 py-2 rounded-lg text-xs font-bold"><i class="fa-solid fa-pencil"></i></button>
+                                    <button onclick="eliminarPedido(${p.id})" class="px-3 bg-red-50 text-red-600 border border-red-200 py-2 rounded-lg text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
+                                </div>
+                            </div>
+                        `;
+                    }
                 });
             }
         }
@@ -1409,6 +1629,7 @@
             let cli = document.getElementById('cliente').value;
             let mnt = parseFloat(document.getElementById('monto').value);
             let est = document.getElementById('estado').value;
+            let mesForm = parseInt(document.getElementById('mesPedidoForm').value, 10) || mesSeleccionado;
 
             if (pedidoEditandoId !== null) {
                 let idx = datos.pedidos.findIndex(p => p.id === pedidoEditandoId);
@@ -1417,14 +1638,20 @@
                     datos.pedidos[idx].cliente = cli;
                     datos.pedidos[idx].monto = mnt;
                     datos.pedidos[idx].estado = est;
+                    datos.pedidos[idx].mes = mesForm;
                     datos.pedidos[idx].upd = Date.now();
                 }
                 cancelarEdicion();
+                mesSeleccionado = mesForm;
+                trimestreSeleccionado = Math.ceil(mesForm / 3);
             } else {
                 datos.pedidos.push({
-                    id: Date.now(), numero: num, cliente: cli, monto: mnt, mes: mesSeleccionado, estado: est, upd: Date.now()
+                    id: Date.now(), numero: num, cliente: cli, monto: mnt, mes: mesForm, estado: est, upd: Date.now()
                 });
                 this.reset();
+                mesSeleccionado = mesForm;
+                trimestreSeleccionado = Math.ceil(mesForm / 3);
+                document.getElementById('mesPedidoForm').value = mesSeleccionado;
             }
             guardarYRefrescar();
         });
@@ -1436,20 +1663,24 @@
                 document.getElementById('cliente').value = p.cliente;
                 document.getElementById('monto').value = p.monto;
                 document.getElementById('estado').value = p.estado;
+                if (document.getElementById('mesPedidoForm')) document.getElementById('mesPedidoForm').value = p.mes;
                 pedidoEditandoId = id;
                 let btn = document.getElementById('btnGuardarPedido');
                 btn.innerText = "Actualizar";
-                btn.className = "w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-lg";
+                btn.className = "w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2.5 px-4 rounded-xl";
                 document.getElementById('btnCancelarEdicion').classList.remove('hidden');
+                const panel = document.getElementById('panelFormulario');
+                if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         }
 
         function cancelarEdicion() {
             pedidoEditandoId = null;
             document.getElementById('formPedido').reset();
+            if (document.getElementById('mesPedidoForm')) document.getElementById('mesPedidoForm').value = mesSeleccionado;
             let btn = document.getElementById('btnGuardarPedido');
             btn.innerText = "Guardar";
-            btn.className = "w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg";
+            btn.className = "w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-xl";
             document.getElementById('btnCancelarEdicion').classList.add('hidden');
         }
 
