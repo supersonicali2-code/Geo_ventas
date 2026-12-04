@@ -468,13 +468,25 @@
             </div>
             
             <div class="p-6 overflow-y-auto space-y-6">
-                <!-- Sincronización Cloud -->
+                <!-- Sincronización Cloud con GitHub Gist -->
                 <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-200 space-y-3">
-                    <h4 class="font-bold text-indigo-900 text-sm"><i class="fa-solid fa-cloud-arrow-up text-indigo-600 mr-1"></i> Sincronización en la Nube (JSONStorage)</h4>
-                    <p class="text-xs text-indigo-700">Se sincroniza sola al abrir la app, cada 30 s y tras cada cambio, y fusiona lo que edites desde varios dispositivos. Para vincular otro equipo, copia el enlace y ábrelo allí.</p><button type="button" onclick="copiarEnlaceVinculacion()" class="bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-300 px-3 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-link mr-1"></i> Copiar enlace para vincular otro dispositivo</button>
-                    <div class="flex gap-2 items-center">
-                        <input type="text" id="inputCloudUrl" placeholder="https://api.jsonstorage.net/v1/json/..." class="p-2 border rounded-lg w-full outline-none text-xs text-slate-700 font-medium border-indigo-300 focus:ring-2 focus:ring-indigo-400">
-                        <button type="button" onclick="guardarUrlNube()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition-colors shadow-sm flex-shrink-0">Conectar API</button>
+                    <h4 class="font-bold text-indigo-900 text-sm"><i class="fa-brands fa-github text-indigo-700 mr-1"></i> Sincronización en la Nube (GitHub Gist)</h4>
+                    <p class="text-xs text-indigo-700">Se sincroniza sola al abrir la app, cada 30 s y tras cada cambio, fusionando ediciones de varios dispositivos. Para vincular otro equipo, copia el enlace y ábrelo allí.</p>
+                    <button type="button" onclick="copiarEnlaceVinculacion()" class="bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-300 px-3 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-link mr-1"></i> Copiar enlace para vincular otro dispositivo</button>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[11px] font-bold text-indigo-900 uppercase mb-1">Gist ID (o URL del Gist)</label>
+                            <input type="text" id="inputGistId" placeholder="Ej. 8f9a7b6c5d4e3f2a1b0c..." class="p-2 border rounded-lg w-full outline-none text-xs text-slate-700 font-medium border-indigo-300 focus:ring-2 focus:ring-indigo-400">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-indigo-900 uppercase mb-1">GitHub Token (permiso gist)</label>
+                            <input type="password" id="inputGithubToken" placeholder="ghp_... o github_pat_..." class="p-2 border rounded-lg w-full outline-none text-xs text-slate-700 font-medium border-indigo-300 focus:ring-2 focus:ring-indigo-400">
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="button" onclick="guardarConfigNube()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition-colors shadow-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-plug"></i> Conectar GitHub Gist
+                        </button>
                     </div>
                 </div>
 
@@ -549,7 +561,9 @@
         const formatoCOP = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
         let ingenieroActual = localStorage.getItem('geovision_ingeniero') || "";
         let anioActual = localStorage.getItem('geovision_anio_activo') || "2026";
-        let cloudUrl = localStorage.getItem('geovision_cloud_url') || "";
+        let gistId = localStorage.getItem('geovision_gist_id') || "fd9c7e8fcb4d40883cf98798b019ce09";
+        let githubToken = localStorage.getItem('geovision_github_token') || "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";
+        const GIST_FILENAME = "ventas_geovision.json";
         let vistaActual = "main";
         let trimestreSeleccionado = 1;
         let mesSeleccionado = 8;
@@ -602,12 +616,31 @@
 
         const mesesNombres = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
+        function extraerGistId(valor) {
+            const v = (valor || "").trim();
+            if (!v) return "";
+            const partes = v.replace(/\/+$/, "").split("/");
+            return partes[partes.length - 1];
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
-            const mh = location.hash.match(/cloud=([^&]+)/);
-            if (mh) { cloudUrl = decodeURIComponent(mh[1]); localStorage.setItem('geovision_cloud_url', cloudUrl); history.replaceState(null, '', location.pathname + location.search); }
+            const hash = location.hash.replace(/^#/, '');
+            if (hash) {
+                const params = new URLSearchParams(hash);
+                const gParam = params.get('gist');
+                const tParam = params.get('token');
+                if (gParam && tParam) {
+                    gistId = extraerGistId(gParam);
+                    githubToken = tParam.trim();
+                    localStorage.setItem('geovision_gist_id', gistId);
+                    localStorage.setItem('geovision_github_token', githubToken);
+                    history.replaceState(null, '', location.pathname + location.search);
+                }
+            }
             dbAnios = normalizarDB(dbAnios);
-            if(cloudUrl) {
-                document.getElementById('inputCloudUrl').value = cloudUrl;
+            if (gistId && githubToken) {
+                document.getElementById('inputGistId').value = gistId;
+                document.getElementById('inputGithubToken').value = githubToken;
                 sincronizar(false);
             }
             verificarSesion();
@@ -685,52 +718,90 @@
         }
         function guardarLocal() { localStorage.setItem('geovision_multianual_db', JSON.stringify(dbAnios)); }
         function programarSync() {
-            if (!cloudUrl) return;
+            if (!gistId || !githubToken) return;
             setEstadoNube('Pendiente…', 'text-yellow-400');
             clearTimeout(syncTimer);
             syncTimer = setTimeout(() => sincronizar(false), 1500);
         }
-        function guardarUrlNube() {
-            const u = document.getElementById('inputCloudUrl').value.trim();
-            if (!u) { alert("Por favor ingresa un enlace válido."); return; }
-            cloudUrl = u;
-            localStorage.setItem('geovision_cloud_url', cloudUrl);
+        function guardarConfigNube() {
+            const g = extraerGistId(document.getElementById('inputGistId').value);
+            const t = document.getElementById('inputGithubToken').value.trim();
+            if (!g || !t) { alert("Por favor ingresa tanto el ID del Gist como tu Token de GitHub."); return; }
+            gistId = g;
+            githubToken = t;
+            document.getElementById('inputGistId').value = gistId;
+            localStorage.setItem('geovision_gist_id', gistId);
+            localStorage.setItem('geovision_github_token', githubToken);
             sincronizar(true);
         }
         function copiarEnlaceVinculacion() {
-            if (!cloudUrl) { alert("Primero conecta la URL de la nube."); return; }
-            const link = location.href.split('#')[0] + '#cloud=' + encodeURIComponent(cloudUrl);
+            if (!gistId || !githubToken) { alert("Primero conecta tu GitHub Gist en Configuración."); return; }
+            const link = location.href.split('#')[0] + '#gist=' + encodeURIComponent(gistId) + '&token=' + encodeURIComponent(githubToken);
             (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject())
-                .then(() => alert("Enlace copiado. Ábrelo en tu otro dispositivo y quedará vinculado. Trátalo como una clave: da acceso a tus datos."))
+                .then(() => alert("Enlace copiado. Ábrelo en tu celular u otro PC y quedará vinculado automáticamente. Guárdalo en lugar seguro porque incluye tu token."))
                 .catch(() => prompt("Copia este enlace:", link));
         }
-        // Descarga la nube, fusiona con lo local y sube el resultado solo si hay algo nuevo.
+        // Descarga el Gist de GitHub, fusiona con lo local y actualiza el Gist solo si hay cambios.
         async function sincronizar(manual = false) {
-            if (!cloudUrl) { if (manual) alert("Primero conecta la URL de la nube en Configuración."); return; }
+            if (!gistId || !githubToken) { if (manual) alert("Primero configura tu Gist ID y Token de GitHub en Configuración."); return; }
             if (syncEnCurso) { syncPendiente = true; return; }
             syncEnCurso = true;
             setEstadoNube('Sincronizando…', 'text-blue-400');
+            const apiUrl = `https://api.github.com/gists/${encodeURIComponent(gistId)}`;
+            const headers = {
+                'Accept': 'application/vnd.github+json',
+                'Authorization': `Bearer ${githubToken}`,
+                'X-GitHub-Api-Version': '2022-11-28'
+            };
             try {
-                const resp = await fetch(cloudUrl, { cache: 'no-store' });
-                if (!resp.ok) throw new Error('GET ' + resp.status);
-                const remoto = await resp.json();
+                const resp = await fetch(apiUrl, { headers, cache: 'no-store' });
+                if (!resp.ok) {
+                    if (resp.status === 401) throw new Error('Token inválido o expirado (401)');
+                    if (resp.status === 404) throw new Error('Gist no encontrado o token sin permiso "gist" (404)');
+                    throw new Error('Error al leer Gist (GET ' + resp.status + ')');
+                }
+                const gistData = await resp.json();
+                const files = gistData.files || {};
+                const archivoObj = files[GIST_FILENAME] || Object.values(files)[0];
+                const nombreArchivo = archivoObj ? archivoObj.filename : GIST_FILENAME;
+                let remoto = {};
+                if (archivoObj && archivoObj.content) {
+                    const txt = archivoObj.content.trim();
+                    if (txt && txt !== '{}') {
+                        try { remoto = JSON.parse(txt); } catch (_) { remoto = {}; }
+                    }
+                }
+
                 const firma = x => JSON.stringify(normalizarDB(x));
                 const fusion = mergeDB(dbAnios, remoto);
                 const cambioLocal = firma(fusion) !== firma(dbAnios);
-                const cambioNube = firma(fusion) !== firma(remoto);
+                const cambioNube = firma(fusion) !== firma(remoto) || !files[nombreArchivo];
+
                 dbAnios = fusion;
                 guardarLocal();
+
                 if (cambioNube) {
-                    const put = await fetch(cloudUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fusion) });
-                    if (!put.ok) throw new Error('PUT ' + put.status);
+                    const patch = await fetch(apiUrl, {
+                        method: 'PATCH',
+                        headers: { ...headers, 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            files: {
+                                [nombreArchivo]: {
+                                    content: JSON.stringify(fusion, null, 2)
+                                }
+                            }
+                        })
+                    });
+                    if (!patch.ok) throw new Error('Error al guardar en Gist (PATCH ' + patch.status + ')');
                 }
+
                 if (cambioLocal && !document.getElementById('viewApp').classList.contains('hidden')) actualizarSistema();
                 setEstadoNube('Sincronizado ' + new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }), 'text-green-400');
-                if (manual) alert("¡Datos sincronizados con la nube!");
+                if (manual) alert("¡Datos sincronizados con GitHub Gist!");
             } catch (e) {
-                console.error("Error de sincronización:", e);
-                setEstadoNube('Sin conexión', 'text-red-400');
-                if (manual) alert("No se pudo sincronizar. Revisa tu conexión y la URL de la nube.");
+                console.error("Error de sincronización GitHub:", e);
+                setEstadoNube('Error sync', 'text-red-400');
+                if (manual) alert("No se pudo sincronizar con GitHub:\n" + e.message);
             } finally {
                 syncEnCurso = false;
                 if (syncPendiente) { syncPendiente = false; sincronizar(false); }
