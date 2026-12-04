@@ -2052,13 +2052,23 @@
             }
 ]        ];
 
-        let dbAnios = JSON.parse(localStorage.getItem('geovision_multianual_db')) || {
+        const defaultDB2026 = {
             "2026": {
-                metas: metas2026Default,
+                metas: { ...metas2026Default },
                 configComision: { base: 2688000, tope: 4300800 },
-                pedidos: datosOficiales2026
+                pedidos: datosOficiales2026.map(p => ({ ...p, upd: 1733329680000 })),
+                eliminados: {},
+                cfgUpd: 1733329680000
             }
         };
+        let dbAnios = null;
+        try {
+            const rawDb = JSON.parse(localStorage.getItem('geovision_multianual_db'));
+            if (rawDb && typeof rawDb === 'object' && Object.keys(rawDb).length > 0) {
+                dbAnios = rawDb;
+            }
+        } catch (e) {}
+        if (!dbAnios) dbAnios = defaultDB2026;
 
         const mesesNombres = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
@@ -2135,6 +2145,15 @@
                     cfgUpd: d.cfgUpd || 0
                 };
             });
+            if (Object.keys(out).length === 0 && typeof metas2026Default !== 'undefined') {
+                out["2026"] = {
+                    metas: { ...metas2026Default },
+                    configComision: { base: 2688000, tope: 4300800 },
+                    pedidos: datosOficiales2026.map(p => ({ ...p, upd: 1733329680000 })),
+                    eliminados: {},
+                    cfgUpd: 1733329680000
+                };
+            }
             return out;
         }
         // Gana el registro con "upd" más reciente; en empate gana la nube. Los borrados se propagan con "eliminados".
@@ -2371,16 +2390,26 @@
 
         function poblarSelectLandingAnios() {
             const sel = document.getElementById('selectLandingAnio');
+            if (!sel) return;
+            const anios = Object.keys(dbAnios).sort();
+            if (anios.length === 0) {
+                dbAnios = normalizarDB({});
+                anios.push(...Object.keys(dbAnios).sort());
+            }
             sel.innerHTML = '';
-            Object.keys(dbAnios).sort().forEach(a => { sel.add(new Option(a, a)); });
+            anios.forEach(a => { sel.add(new Option(a, a)); });
+            if (!dbAnios[anioActual]) anioActual = anios[anios.length - 1];
             sel.value = anioActual;
         }
 
         function ingresarAlSistema() {
             const nombre = document.getElementById('inputIngeniero').value.trim();
             if (!nombre) { alert("Por favor ingresa tu nombre."); return; }
+            const anios = Object.keys(dbAnios).sort();
+            if (anios.length === 0) dbAnios = normalizarDB({});
+            const selVal = document.getElementById('selectLandingAnio').value;
+            anioActual = (selVal && dbAnios[selVal]) ? selVal : Object.keys(dbAnios).sort().pop();
             ingenieroActual = nombre;
-            anioActual = document.getElementById('selectLandingAnio').value;
             localStorage.setItem('geovision_ingeniero', ingenieroActual);
             localStorage.setItem('geovision_anio_activo', anioActual);
             verificarSesion();
