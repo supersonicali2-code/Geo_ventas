@@ -1,15 +1,25 @@
 {
-  "name": "Geovision Pro Ventas",
-  "short_name": "GV Pro",
-  "start_url": "index.html",
+  "name": "GeoVision - Registro de Ventas",
+  "short_name": "GeoVentas",
+  "description": "Módulo de control de ventas, metas y comisiones - GeoVision de Colombia",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0f172a",
-  "theme_color": "#1e293b",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2942/2942813.png",
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
