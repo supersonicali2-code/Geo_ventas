@@ -1,17 +1,29 @@
-const CACHE_NAME = 'geovision-v1';
+const CACHE_NAME = 'geoventas-v2';
+const ASSETS = ['./', './index.html', './manifest.json'];
 
-// Evento Fetch para ignorar llamadas a la API de la nube
-self.addEventListener('fetch', (event) => {
-    // Si la petición va dirigida a JSONStorage, dejamos que el navegador la maneje directamente sin intervenir
-    if (event.request.url.includes('api.jsonstorage.net')) {
-        return;
-    }
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)));
+  self.skipWaiting();
+});
 
-    event.respondWith(
-        caches.match(event.request).then((response) => {
-            return response || fetch(event.request);
-        }).catch(() => {
-            // Manejo opcional para offline si es necesario
-        })
-    );
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' || e.request.url.includes('api.github.com')) return;
+  e.respondWith(
+    fetch(e.request)
+      .then(res => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(e.request, copy));
+        return res;
+      })
+      .catch(() => caches.match(e.request))
+  );
 });
