@@ -3,34 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Geovision Pro - Registro de Ventas</title>
+    <title>Módulo Registro de Ventas - Geovision</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Chart.js para Gráficos Circulares Profesionales -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <meta name="theme-color" content="#1e293b">
     <style>
         @media print {
             body { background: white !important; color: #1e293b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             #viewLanding, nav, .no-print, form, input, select, footer { display: none !important; }
             .print-header { display: block !important; }
             
+            /* ---- REGLAS DE IMPRESIÓN NORMAL (VISTA PRINCIPAL) ---- */
             body:not(.imprimiendo-modal) #viewApp {
                 display: block !important; position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0;
             }
             body:not(.imprimiendo-modal) #modalDetallePeriodo { display: none !important; }
 
+            /* ---- REGLAS DE IMPRESIÓN DE REPORTE (MODAL AISLADO) ---- */
             body.imprimiendo-modal #viewApp { display: none !important; }
             body.imprimiendo-modal #modalDetallePeriodo {
                 display: block !important; position: relative !important; left: 0; top: 0; width: 100% !important; background: white !important; box-shadow: none !important;
             }
             body.imprimiendo-modal .print-modal-content { overflow: visible !important; max-height: none !important; padding: 0 !important; }
 
+            /* Solución al recuadro negro en las cantidades */
             .print-badge { background-color: #f1f5f9 !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
             .print-badge * { color: #0f172a !important; }
             
+            /* Adaptar tarjetas a impresión limpia */
             .bg-gradient-to-br { background: white !important; color: #1e293b !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
             .bg-gradient-to-br * { color: #1e293b !important; }
             .bg-gradient-to-br .text-blue-400, .bg-gradient-to-br .text-yellow-400 { color: #2563eb !important; }
@@ -42,9 +45,6 @@
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans pb-16 flex flex-col min-h-screen">
 
-    <!-- CONTENEDOR DE NOTIFICACIONES TOAST (PRO) -->
-    <div id="toastContainer" class="fixed top-5 right-5 z-[100] space-y-2 pointer-events-none"></div>
-
     <!-- ==================== VISTA 1: LANDING PAGE (INGRESO) ==================== -->
     <div id="viewLanding" class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-4">
         <div class="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-3xl shadow-2xl max-w-md w-full text-center space-y-6">
@@ -53,7 +53,7 @@
             </div>
             <div>
                 <h2 class="text-xl font-black text-white tracking-wide">MÓDULO REGISTRO DE VENTAS</h2>
-                <p class="text-xs text-blue-400 font-semibold mt-1 uppercase tracking-wider">Geovision de Colombia (Pro)</p>
+                <p class="text-xs text-blue-400 font-semibold mt-1 uppercase tracking-wider">Geovision de Colombia</p>
             </div>
             <div class="space-y-4 text-left">
                 <div>
@@ -61,20 +61,17 @@
                     <input type="text" id="inputIngeniero" placeholder="Ej. Carlos Andrés" class="w-full p-3 bg-slate-900/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-400 font-semibold">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Contraseña (Opcional)</label>
-                    <input type="password" id="inputPassword" placeholder="••••••••" class="w-full p-3 bg-slate-900/80 border border-slate-700 rounded-xl text-white placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-400 font-semibold">
-                </div>
-                <div>
                     <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Seleccionar Año</label>
                     <select id="selectLandingAnio" class="w-full p-3 bg-slate-900/80 border border-slate-700 rounded-xl text-white outline-none focus:ring-2 focus:ring-blue-400 font-semibold cursor-pointer">
                         <option value="2026">2026</option>
                     </select>
                 </div>
-                <button onclick="ingresarAlSistema()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-all shadow-lg hover:shadow-blue-600/30 cursor-pointer">
+                <button onclick="ingresarAlSistema()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-all shadow-lg hover:shadow-blue-600/30">
                     Ingresar al Módulo <i class="fa-solid fa-arrow-right ml-2"></i>
                 </button>
             </div>
         </div>
+        <!-- Pie de página Landing -->
         <footer class="mt-8 text-xs text-slate-500 font-medium tracking-wide">
             Desarrollado por Robert E. Muriel A.
         </footer>
@@ -83,10 +80,11 @@
     <!-- ==================== APLICACIÓN PRINCIPAL ==================== -->
     <div id="viewApp" class="hidden flex-1 flex flex-col">
         
+        <!-- Barra Superior -->
         <nav class="bg-slate-900 text-white p-4 shadow-lg sticky top-0 z-45">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
                 <div class="flex items-center gap-3">
-                    <button onclick="irAVistaPrincipal()" class="no-print bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors border border-slate-700 cursor-pointer" title="Volver al Menú Principal">
+                    <button onclick="irAVistaPrincipal()" class="no-print bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors border border-slate-700" title="Volver al Menú Principal">
                         <i class="fa-solid fa-house text-blue-400"></i>
                     </button>
                     <h1 class="text-sm sm:text-base font-bold tracking-wider">GEOVISION <span class="text-slate-400 font-light text-xs ml-1" id="lblSaludoIngeniero"></span></h1>
@@ -95,18 +93,19 @@
                 <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-center">
                     <div class="flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
                         <span class="text-xs font-semibold text-slate-400">AÑO:</span>
-                        <span id="lblAnioActivo" class="font-bold text-sm text-yellow-400">2026</span>
+                        <select id="selAnioNav" onchange="cambiarAnio(this.value)" title="Cambiar de año" class="no-print bg-slate-800 font-bold text-sm text-yellow-400 outline-none cursor-pointer rounded"></select>
                     </div>
-                    <button onclick="sincronizarDesdeCloud(true)" class="no-print bg-slate-800 hover:bg-slate-700 text-blue-400 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 border border-blue-500/30 shadow-sm cursor-pointer" title="Sincronizar Nube Manualmente">
-                        <i class="fa-solid fa-cloud-arrow-down"></i> <span class="hidden sm:inline">Nube</span>
+                    <!-- Botón de Sincronización Manual Cloud -->
+                    <button onclick="sincronizar(true)" class="no-print bg-slate-800 hover:bg-slate-700 text-blue-400 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 border border-blue-500/30 shadow-sm" title="Sincronizar Nube Manualmente">
+                        <i id="icoNube" class="fa-solid fa-cloud"></i> <span id="lblEstadoNube" class="hidden sm:inline">Nube</span>
                     </button>
-                    <button onclick="window.print()" class="no-print bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 border border-slate-700 shadow-sm cursor-pointer" title="Imprimir vista actual">
+                    <button onclick="window.print()" class="no-print bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 border border-slate-700 shadow-sm" title="Imprimir vista actual">
                         <i class="fa-solid fa-print"></i> Imprimir Vista
                     </button>
-                    <button onclick="abrirConfiguracion()" class="no-print bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer">
+                    <button onclick="abrirConfiguracion()" class="no-print bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
                         <i class="fa-solid fa-gear"></i> Configuración
                     </button>
-                    <button onclick="cerrarSesion()" class="no-print bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors border border-slate-700 cursor-pointer" title="Cambiar de usuario">
+                    <button onclick="cerrarSesion()" class="no-print bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors border border-slate-700" title="Cambiar de usuario">
                         <i class="fa-solid fa-power-off"></i>
                     </button>
                 </div>
@@ -115,6 +114,7 @@
 
         <main class="max-w-7xl mx-auto p-4 space-y-6 mt-2 flex-1 w-full">
 
+            <!-- Encabezado exclusivo para impresión de Pantalla Principal -->
             <div class="print-header hidden mb-6 p-4 border-b-2 border-slate-800">
                 <div class="flex justify-between items-center">
                     <div>
@@ -128,18 +128,19 @@
                 </div>
             </div>
 
-            <!-- ==================== SUB-VISTA A: MENÚ PRINCIPAL ==================== -->
+            <!-- ==================== SUB-VISTA A: MENÚ PRINCIPAL (PIRÁMIDE) ==================== -->
             <div id="subviewMain" class="space-y-6">
                 
+                <!-- NIVEL 1 (CÚSPIDE): AÑO CENTRADO -->
                 <div class="flex justify-center">
                     <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-6 rounded-3xl shadow-2xl border border-blue-500/40 w-full max-w-xl">
                         <div class="flex justify-between items-center border-b border-blue-500/30 pb-3">
                             <span class="text-xs font-black tracking-widest text-blue-400 uppercase"><i class="fa-solid fa-trophy mr-1"></i> Progreso Anual Total</span>
                             <div class="flex items-center gap-2">
                                 <span class="print-badge text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-blue-200 border border-blue-400/40 flex items-center gap-1">
-                                    <i class="fa-solid fa-bag-shopping"></i> <span id="mainConteoAnual">0</span> ventas
+                                    <i class="fa-solid fa-bag-shopping"></i> <span id="mainConteoAnual">0</span> ventas</span><span class="print-badge text-xs font-bold px-2.5 py-1 rounded-lg bg-green-900/40 text-green-300 border border-green-400/40 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> <span id="mainEfectAnual">0</span> efectivas
                                 </span>
-                                <button onclick="abrirDetallePeriodo('anual')" class="no-print text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer flex items-center gap-1 shadow-sm">
+                                <button onclick="abrirDetallePeriodo('anual')" class="no-print text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer flex items-center gap-1 shadow-sm" title="Ver detalle de ventas del año">
                                     <i class="fa-solid fa-file-contract"></i> Ver Detalle y Gráficos
                                 </button>
                                 <span id="mainCumpAnualBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30">0%</span>
@@ -148,18 +149,19 @@
                         
                         <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                             <div class="text-center sm:text-left">
-                                <p class="text-xs text-slate-400 uppercase font-semibold">Venta Facturada Acumulada</p>
+                                <p class="text-xs text-slate-400 uppercase font-semibold">Venta Efectiva Acumulada (Facturada)</p>
                                 <h3 class="text-2xl sm:text-3xl font-black text-white mt-1" id="mainVentaAnual">$0</h3>
                             </div>
+                            <!-- Gráfico Circular Anual Estilizado -->
                             <div class="w-24 h-24 relative flex-shrink-0 drop-shadow-[0_4px_10px_rgba(59,130,246,0.3)]">
                                 <canvas id="chartAnio"></canvas>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-slate-800 text-xs text-slate-300">
+                        <div class="grid grid-cols-3 gap-3 mt-6 pt-4 border-t border-slate-800 text-xs text-slate-300">
                             <div>
                                 <p class="text-slate-400">Meta Anual:</p>
-                                <p class="font-bold text-white text-sm" id="mainMetaAnual">$0</p>
+                                <p class="font-bold text-white text-sm" id="mainMetaAnual">$0</p></div><div class="text-center"><p class="text-slate-400">Pendiente por facturar:</p><p class="font-bold text-green-300 text-sm" id="mainPendAnual">$0</p>
                             </div>
                             <div class="text-right">
                                 <p class="text-slate-400">Comisión + Arrastre Real:</p>
@@ -169,15 +171,17 @@
                     </div>
                 </div>
 
+                <!-- NIVEL 2 (MEDIO): SEMESTRES S1 Y S2 -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <!-- Semestre 1 -->
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-300 transition-all space-y-3">
                         <div class="flex justify-between items-center">
                             <span class="text-xs font-bold text-slate-400 uppercase"><i class="fa-solid fa-calendar-days text-blue-600 mr-1"></i> Semestre 1 (Ene - Jun)</span>
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex items-center gap-1.5 flex-wrap justify-end">
                                 <span class="print-badge text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md border border-slate-200 flex items-center gap-1">
-                                    <i class="fa-solid fa-bag-shopping text-slate-400"></i> <span id="mainConteos1">0</span> ventas
+                                    <i class="fa-solid fa-bag-shopping text-slate-400"></i> <span id="mainConteos1">0</span> ventas</span><span class="print-badge text-xs font-bold px-2.5 py-1 bg-green-50 text-green-700 rounded-md border border-green-200 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> <span id="mainEfectS1">0</span> efectivas
                                 </span>
-                                <button onclick="abrirDetallePeriodo('semestre', 1)" class="no-print text-xs font-bold px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors flex items-center gap-1 cursor-pointer">
+                                <button onclick="abrirDetallePeriodo('semestre', 1)" class="no-print text-xs font-bold px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors flex items-center gap-1 cursor-pointer" title="Reporte y Gráfico S1">
                                     <i class="fa-solid fa-file-contract"></i> Reporte
                                 </button>
                                 <span class="font-bold text-blue-600 text-xs px-2 py-0.5 bg-blue-50 rounded-full" id="mainCumpS1">0%</span>
@@ -194,14 +198,15 @@
                         </div>
                     </div>
 
+                    <!-- Semestre 2 -->
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-300 transition-all space-y-3">
                         <div class="flex justify-between items-center">
                             <span class="text-xs font-bold text-slate-400 uppercase"><i class="fa-solid fa-calendar-days text-indigo-600 mr-1"></i> Semestre 2 (Jul - Dic)</span>
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex items-center gap-1.5 flex-wrap justify-end">
                                 <span class="print-badge text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md border border-slate-200 flex items-center gap-1">
-                                    <i class="fa-solid fa-bag-shopping text-slate-400"></i> <span id="mainConteo2">0</span> ventas
+                                    <i class="fa-solid fa-bag-shopping text-slate-400"></i> <span id="mainConteo2">0</span> ventas</span><span class="print-badge text-xs font-bold px-2.5 py-1 bg-green-50 text-green-700 rounded-md border border-green-200 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> <span id="mainEfectS2">0</span> efectivas
                                 </span>
-                                <button onclick="abrirDetallePeriodo('semestre', 2)" class="no-print text-xs font-bold px-2 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md transition-colors flex items-center gap-1 cursor-pointer">
+                                <button onclick="abrirDetallePeriodo('semestre', 2)" class="no-print text-xs font-bold px-2 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md transition-colors flex items-center gap-1 cursor-pointer" title="Reporte y Gráfico S2">
                                     <i class="fa-solid fa-file-contract"></i> Reporte
                                 </button>
                                 <span class="font-bold text-indigo-600 text-xs px-2 py-0.5 bg-indigo-50 rounded-full" id="mainCumpS2">0%</span>
@@ -219,18 +224,24 @@
                     </div>
                 </div>
 
+                <!-- NIVEL 3 (BASE): LOS 4 TRIMESTRES -->
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                     <h2 class="text-sm font-black text-slate-500 uppercase tracking-wider mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-chart-pie text-blue-600"></i> Desglose Trimestral
+                        <i class="fa-solid fa-chart-pie text-blue-600"></i> Desglose Trimestral (Haz clic en gestionar o ver reporte)
                     </h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="contenedorTarjetasTrimestres"></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="contenedorTarjetasTrimestres">
+                        <!-- Generado por JS -->
+                    </div>
                 </div>
 
+                <!-- NIVEL 4 (INFORME MENSUAL): LOS 12 MESES -->
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                     <h2 class="text-sm font-black text-slate-500 uppercase tracking-wider mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-calendar-check text-green-600"></i> Resumen de los 12 Meses
+                        <i class="fa-solid fa-calendar-check text-green-600"></i> Resumen de los 12 Meses (Haz clic en un mes para gestionarlo)
                     </h2>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="contenedorResumenMeses"></div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="contenedorResumenMeses">
+                        <!-- Generado por JS -->
+                    </div>
                 </div>
             </div>
 
@@ -238,13 +249,13 @@
             <div id="subviewQuarter" class="hidden space-y-6">
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center">
                     <div>
-                        <button onclick="irAVistaPrincipal()" class="no-print text-xs text-blue-600 hover:text-blue-800 font-bold mb-1 flex items-center gap-1 cursor-pointer">
+                        <button onclick="irAVistaPrincipal()" class="no-print text-xs text-blue-600 hover:text-blue-800 font-bold mb-1 flex items-center gap-1">
                             <i class="fa-solid fa-arrow-left"></i> Volver al Menú Principal
                         </button>
                         <h2 class="text-xl font-black text-slate-800" id="qTitle">Detalle de Trimestre</h2>
                     </div>
                     <div class="flex items-center gap-3">
-                        <button onclick="abrirDetallePeriodo('trimestre', trimestreSeleccionado)" class="no-print bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer">
+                        <button onclick="abrirDetallePeriodo('trimestre', trimestreSeleccionado)" class="no-print bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm">
                             <i class="fa-solid fa-file-contract"></i> Imprimir Reporte Trimestral Completo
                         </button>
                         <div class="text-right">
@@ -254,25 +265,27 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="qMesesContainer"></div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="qMesesContainer">
+                    <!-- Generado por JS -->
+                </div>
             </div>
 
             <!-- ==================== SUB-VISTA C: GESTIÓN DE MES ==================== -->
             <div id="subviewMonth" class="hidden space-y-6">
                 <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                     <div>
-                        <button onclick="volverATrimestreActual()" class="no-print text-xs text-blue-600 hover:text-blue-800 font-bold mb-1 flex items-center gap-1 cursor-pointer">
+                        <button onclick="volverATrimestreActual()" class="no-print text-xs text-blue-600 hover:text-blue-800 font-bold mb-1 flex items-center gap-1">
                             <i class="fa-solid fa-arrow-left"></i> Volver al Trimestre
                         </button>
                         <h2 class="text-xl font-black text-slate-800" id="mTitle">Gestión del Mes</h2>
                     </div>
                     <div class="flex items-center gap-3 flex-wrap">
-                        <button onclick="abrirDetallePeriodo('mes', mesSeleccionado)" class="no-print bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer">
+                        <button onclick="abrirDetallePeriodo('mes', mesSeleccionado)" class="no-print bg-slate-800 hover:bg-slate-700 text-white px-3 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm">
                             <i class="fa-solid fa-file-contract"></i> Imprimir Reporte Mensual Completo
                         </button>
                         <div class="flex items-center gap-2 bg-slate-100 px-3 py-2 rounded-xl border border-slate-200">
                             <span class="font-bold text-xs text-slate-500 uppercase"><i class="fa-solid fa-bag-shopping text-blue-600 mr-1"></i> Ventas Mes:</span>
-                            <span id="lblConteoMes" class="font-black text-sm text-slate-800">0</span>
+                            <span id="lblConteoMes" class="font-black text-sm text-slate-800">0</span></div><div class="flex items-center gap-2 bg-green-50 px-3 py-2 rounded-xl border border-green-200"><span class="font-bold text-xs text-green-700 uppercase"><i class="fa-solid fa-circle-check mr-1"></i> Ventas Efectivas:</span><span id="lblEfectMes" class="font-black text-sm text-green-800">0</span>
                         </div>
                         <div class="flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-xl border border-blue-200">
                             <span class="font-bold text-xs text-blue-700 uppercase">Meta Cuota Mes:</span>
@@ -281,12 +294,13 @@
                     </div>
                 </div>
 
+                <!-- KPIs del Mes -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div class="bg-white p-4 rounded-2xl shadow-sm border-l-4 border-green-500 flex justify-between items-center">
                         <div>
-                            <p class="text-xs font-bold text-slate-400 uppercase">Venta Facturada (Mes)</p>
+                            <p class="text-xs font-bold text-slate-400 uppercase">Venta Efectiva (Mes)</p>
                             <h3 class="text-2xl font-black text-slate-800 mt-1" id="mKpiFacturado">$0</h3>
-                            <p class="text-sm mt-2 text-slate-600">Cumplimiento: <span id="mKpiPorcentaje" class="font-bold text-green-600">0%</span></p>
+                            <p class="text-sm mt-2 text-slate-600">Cumplimiento: <span id="mKpiPorcentaje" class="font-bold text-green-600">0%</span></p><p class="text-xs mt-1 text-yellow-600 font-semibold">Pendiente por facturar: <span id="mKpiPend">$0</span></p>
                         </div>
                         <div class="w-20 h-20 relative flex-shrink-0 drop-shadow-sm">
                             <canvas id="chartMesKpi"></canvas>
@@ -304,6 +318,7 @@
                     </div>
                 </div>
 
+                <!-- Formulario y Tabla de Pedidos -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="no-print bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-fit" id="panelFormulario">
                         <h2 class="text-lg font-bold text-slate-700 border-b pb-2 mb-4">
@@ -319,37 +334,19 @@
                                 <input type="text" id="cliente" required class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Nombre">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-500 uppercase">Monto ($ COP - Permite Negativos)</label>
+                                <label class="block text-xs font-semibold text-slate-500 uppercase">Monto ($ COP)</label>
                                 <input type="number" id="monto" required class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" placeholder="Valor">
-                            </div>
-                            <!-- NUEVO: Selector de Mes para cambiar o asignar el mes libremente -->
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-500 uppercase">Mes Asignado</label>
-                                <select id="selectMesPedido" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none font-semibold text-slate-700">
-                                    <option value="1">Enero</option>
-                                    <option value="2">Febrero</option>
-                                    <option value="3">Marzo</option>
-                                    <option value="4">Abril</option>
-                                    <option value="5">Mayo</option>
-                                    <option value="6">Junio</option>
-                                    <option value="7">Julio</option>
-                                    <option value="8">Agosto</option>
-                                    <option value="9">Septiembre</option>
-                                    <option value="10">Octubre</option>
-                                    <option value="11">Noviembre</option>
-                                    <option value="12">Diciembre</option>
-                                </select>
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-500 uppercase">Estado</label>
                                 <select id="estado" class="w-full mt-1 p-2 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
-                                    <option value="Facturado">Facturado (Real)</option>
-                                    <option value="Montado">Montado (Pipeline)</option>
+                                    <option value="Facturado">Facturado (Venta efectiva)</option>
+                                    <option value="Montado">Montado (Pendiente por facturar)</option>
                                 </select>
                             </div>
                             <div class="flex gap-2 pt-2">
-                                <button type="submit" id="btnGuardarPedido" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors cursor-pointer">Guardar</button>
-                                <button type="button" id="btnCancelarEdicion" onclick="cancelarEdicion()" class="hidden w-1/3 bg-slate-500 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded-lg cursor-pointer">Cancelar</button>
+                                <button type="submit" id="btnGuardarPedido" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Guardar</button>
+                                <button type="button" id="btnCancelarEdicion" onclick="cancelarEdicion()" class="hidden w-1/3 bg-slate-500 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded-lg">Cancelar</button>
                             </div>
                         </form>
                     </div>
@@ -377,20 +374,23 @@
             </div>
         </main>
 
+        <!-- Pie de página App -->
         <footer class="mt-auto py-4 text-center text-xs text-slate-400 font-medium border-t border-slate-200">
             Desarrollado por Robert E. Muriel A.
         </footer>
     </div>
 
-    <!-- ==================== MODAL REPORTE EJECUTIVO ==================== -->
+    <!-- ==================== MODAL REPORTE EJECUTIVO AISLADO ==================== -->
     <div id="modalDetallePeriodo" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex justify-center items-center p-4">
         <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
             <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center no-print">
                 <h3 class="font-bold text-lg"><i class="fa-solid fa-file-invoice-dollar text-blue-400 mr-2"></i> Reporte Ejecutivo Generado</h3>
-                <button onclick="cerrarDetallePeriodo()" class="text-slate-400 hover:text-white text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="cerrarDetallePeriodo()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
             </div>
             
             <div class="p-6 sm:p-8 overflow-y-auto flex-1 bg-white print-modal-content">
+                
+                <!-- Encabezado de impresión exclusivo del Modal -->
                 <div class="hidden print:block mb-6 pb-4 border-b border-slate-300">
                     <div class="flex justify-between items-end">
                         <div>
@@ -404,6 +404,7 @@
                     </div>
                 </div>
 
+                <!-- Título y Gráfico del Modal -->
                 <div class="flex flex-col-reverse sm:flex-row justify-between items-center sm:items-start mb-8 gap-4">
                     <div class="text-center sm:text-left">
                         <h2 class="text-2xl sm:text-3xl font-black text-slate-800" id="reporteSubTitulo">Detalle de Operaciones</h2>
@@ -414,14 +415,15 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 print:grid-cols-3 print:gap-4">
+                <!-- Tarjetas KPI Modal -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 print:grid-cols-4 print:gap-4">
                     <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm">
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Meta / Presupuesto</p>
                         <h3 class="text-2xl font-black text-slate-800 mt-1" id="reporteModalMeta">$0</h3>
                     </div>
                     <div class="bg-blue-50 p-5 rounded-xl border border-blue-200 shadow-sm">
-                        <p class="text-xs font-bold text-blue-700 uppercase tracking-wide">Venta Facturada</p>
-                        <h3 class="text-2xl font-black text-blue-900 mt-1" id="reporteModalVenta">$0</h3>
+                        <p class="text-xs font-bold text-blue-700 uppercase tracking-wide">Venta Efectiva (Facturada)</p>
+                        <h3 class="text-2xl font-black text-blue-900 mt-1" id="reporteModalVenta">$0</h3></div><div class="bg-yellow-50 p-5 rounded-xl border border-yellow-200 shadow-sm"><p class="text-xs font-bold text-yellow-700 uppercase tracking-wide">Pendiente por facturar</p><h3 class="text-2xl font-black text-yellow-900 mt-1" id="reporteModalPend">$0</h3>
                     </div>
                     <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-center items-start">
                         <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">% Cumplimiento</p>
@@ -436,7 +438,7 @@
                                 <th class="px-5 py-4">Período / Mes</th>
                                 <th class="px-5 py-4">ID Factura</th>
                                 <th class="px-5 py-4">Cliente</th>
-                                <th class="px-5 py-4">Monto Facturado</th>
+                                <th class="px-5 py-4">Monto</th>
                                 <th class="px-5 py-4">Estado</th>
                             </tr>
                         </thead>
@@ -448,10 +450,10 @@
             <div class="bg-slate-100 px-6 py-4 flex justify-between items-center border-t no-print">
                 <span class="text-xs text-slate-500 font-semibold" id="reporteConteoVentas">0 ventas encontradas</span>
                 <div class="flex gap-3">
-                    <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shadow-md transition-colors cursor-pointer">
+                    <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shadow-md transition-colors">
                         <i class="fa-solid fa-print"></i> Imprimir Reporte Generado
                     </button>
-                    <button onclick="cerrarDetallePeriodo()" class="bg-slate-600 hover:bg-slate-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors cursor-pointer">Cerrar</button>
+                    <button onclick="cerrarDetallePeriodo()" class="bg-slate-600 hover:bg-slate-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors">Cerrar</button>
                 </div>
             </div>
         </div>
@@ -462,32 +464,35 @@
         <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             <div class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center">
                 <h3 class="font-bold text-lg"><i class="fa-solid fa-sliders text-blue-400 mr-2"></i> Configuración y Presupuestos</h3>
-                <button onclick="cerrarConfiguracion()" class="text-slate-400 hover:text-white text-lg cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="cerrarConfiguracion()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
             </div>
             
             <div class="p-6 overflow-y-auto space-y-6">
+                <!-- Sincronización Cloud -->
                 <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-200 space-y-3">
                     <h4 class="font-bold text-indigo-900 text-sm"><i class="fa-solid fa-cloud-arrow-up text-indigo-600 mr-1"></i> Sincronización en la Nube (JSONStorage)</h4>
-                    <p class="text-xs text-indigo-700">Conecta tu base de datos para sincronizar tu PC y dispositivos móviles automáticamente.</p>
+                    <p class="text-xs text-indigo-700">Se sincroniza sola al abrir la app, cada 30 s y tras cada cambio, y fusiona lo que edites desde varios dispositivos. Para vincular otro equipo, copia el enlace y ábrelo allí.</p><button type="button" onclick="copiarEnlaceVinculacion()" class="bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-300 px-3 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-link mr-1"></i> Copiar enlace para vincular otro dispositivo</button>
                     <div class="flex gap-2 items-center">
                         <input type="text" id="inputCloudUrl" placeholder="https://api.jsonstorage.net/v1/json/..." class="p-2 border rounded-lg w-full outline-none text-xs text-slate-700 font-medium border-indigo-300 focus:ring-2 focus:ring-indigo-400">
-                        <button type="button" onclick="guardarUrlNube()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition-colors shadow-sm flex-shrink-0 cursor-pointer">Conectar API</button>
+                        <button type="button" onclick="guardarUrlNube()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition-colors shadow-sm flex-shrink-0">Conectar API</button>
                     </div>
                 </div>
 
+                <!-- Crear Año -->
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                     <h4 class="font-bold text-slate-700 text-sm"><i class="fa-solid fa-calendar-plus text-green-600 mr-1"></i> Crear Nuevo Año</h4>
                     <div class="flex gap-3 items-center">
                         <input type="number" id="nuevoAnioInput" placeholder="Ej. 2027" class="p-2 border rounded-lg w-40 outline-none">
-                        <button onclick="crearNuevoAnio()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer">Crear Año</button>
+                        <button onclick="crearNuevoAnio()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold">Crear Año</button>
                     </div>
                 </div>
 
+                <!-- Exportar e Importar Datos / Configuración -->
                 <div class="bg-blue-50 p-4 rounded-xl border border-blue-200 space-y-3">
                     <h4 class="font-bold text-blue-900 text-sm"><i class="fa-solid fa-file-arrow-down text-blue-600 mr-1"></i> Respaldo Manual Local (Backup)</h4>
                     <p class="text-xs text-blue-700">Exporta un archivo JSON de respaldo si no deseas usar la nube.</p>
                     <div class="flex gap-3 flex-wrap pt-1">
-                        <button type="button" onclick="exportarDatos()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg text-xs transition-colors shadow-sm flex items-center gap-2 cursor-pointer">
+                        <button type="button" onclick="exportarDatos()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg text-xs transition-colors shadow-sm flex items-center gap-2">
                             <i class="fa-solid fa-download"></i> Descargar JSON Local
                         </button>
                         <label class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg text-xs transition-colors shadow-sm flex items-center gap-2 cursor-pointer">
@@ -497,6 +502,7 @@
                     </div>
                 </div>
 
+                <!-- Reglas Comisión -->
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                     <h4 class="font-bold text-slate-700 text-sm"><i class="fa-solid fa-money-bill-wave text-blue-600 mr-1"></i> Reglas de Comisión (<span id="cfgAnioLabel">2026</span>)</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -511,55 +517,44 @@
                     </div>
                 </div>
 
+                <!-- Presupuestos Mensuales -->
                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                     <div class="flex justify-between items-center">
                         <h4 class="font-bold text-slate-700 text-sm"><i class="fa-solid fa-chart-column text-indigo-600 mr-1"></i> Metas / Presupuestos Mensuales ($ COP)</h4>
-                        <button type="button" onclick="limpiarMetasModal()" class="text-xs text-red-600 hover:text-red-800 font-semibold flex items-center gap-1 bg-red-50 hover:bg-red-100 px-2.5 py-1 rounded-lg transition-colors border border-red-200 cursor-pointer">
+                        <button type="button" onclick="limpiarMetasModal()" class="text-xs text-red-600 hover:text-red-800 font-semibold flex items-center gap-1 bg-red-50 hover:bg-red-100 px-2.5 py-1 rounded-lg transition-colors border border-red-200">
                             <i class="fa-solid fa-eraser"></i> Limpiar Presupuestos
                         </button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="inputsMetasMeses"></div>
                 </div>
 
+                <!-- Zona de Peligro / Reset -->
                 <div class="bg-red-50 p-4 rounded-xl border border-red-200 space-y-2">
                     <h4 class="font-bold text-red-700 text-sm"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Zona de Restablecimiento</h4>
                     <p class="text-xs text-red-600">Elimina todos los pedidos guardados, limpia la base local y reinicia el módulo.</p>
-                    <button type="button" onclick="reiniciarSistemaCompleto()" class="mt-2 bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg text-xs transition-colors shadow-sm flex items-center gap-2 cursor-pointer">
+                    <button type="button" onclick="reiniciarSistemaCompleto()" class="mt-2 bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg text-xs transition-colors shadow-sm flex items-center gap-2">
                         <i class="fa-solid fa-rotate-right"></i> Borrar Todo y Reiniciar Sistema
                     </button>
                 </div>
             </div>
 
             <div class="bg-slate-100 px-6 py-4 flex justify-end gap-3 border-t">
-                <button onclick="cerrarConfiguracion()" class="bg-slate-500 text-white px-4 py-2 rounded-lg text-sm font-semibold cursor-pointer">Cancelar</button>
-                <button onclick="guardarConfiguracion()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg text-sm font-semibold cursor-pointer">Guardar Cambios</button>
+                <button onclick="cerrarConfiguracion()" class="bg-slate-500 text-white px-4 py-2 rounded-lg text-sm font-semibold">Cancelar</button>
+                <button onclick="guardarConfiguracion()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg text-sm font-semibold">Guardar Cambios</button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== SCRIPT PRINCIPAL ==================== -->
     <script>
         const formatoCOP = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
         let ingenieroActual = localStorage.getItem('geovision_ingeniero') || "";
         let anioActual = localStorage.getItem('geovision_anio_activo') || "2026";
+        let cloudUrl = localStorage.getItem('geovision_cloud_url') || "";
         let vistaActual = "main";
         let trimestreSeleccionado = 1;
         let mesSeleccionado = 8;
         let pedidoEditandoId = null;
         let chartInstances = {};
-
-        let cloudGetUrl = localStorage.getItem('geovision_cloud_url') || "https://api.jsonstorage.net/v1/json/279e3ed9-ce2d-4e79-b262-28e717a750ab/5eb983e6-328f-4165-8957-b702a48a4f57";
-        let apiKeyCloud = "674ca75d-2cb7-4b2f-8d47-96628ff180df";
-
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            const color = type === 'error' ? 'bg-red-600' : 'bg-blue-600';
-            toast.className = `${color} text-white px-6 py-3 rounded-lg shadow-2xl pointer-events-auto transform transition-all duration-300 text-sm font-bold`;
-            toast.innerText = message;
-            container.appendChild(toast);
-            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3500);
-        }
 
         const metas2026Default = {
             1: 105906172.04, 2: 104824700.00, 3: 119708923.00,
@@ -599,7 +594,6 @@
 
         let dbAnios = JSON.parse(localStorage.getItem('geovision_multianual_db')) || {
             "2026": {
-                version: 1,
                 metas: metas2026Default,
                 configComision: { base: 2688000, tope: 4300800 },
                 pedidos: datosOficiales2026
@@ -609,83 +603,150 @@
         const mesesNombres = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
         document.addEventListener('DOMContentLoaded', () => {
-            if(cloudGetUrl) {
-                document.getElementById('inputCloudUrl').value = cloudGetUrl;
-                sincronizarDesdeCloud(false);
+            const mh = location.hash.match(/cloud=([^&]+)/);
+            if (mh) { cloudUrl = decodeURIComponent(mh[1]); localStorage.setItem('geovision_cloud_url', cloudUrl); history.replaceState(null, '', location.pathname + location.search); }
+            dbAnios = normalizarDB(dbAnios);
+            if(cloudUrl) {
+                document.getElementById('inputCloudUrl').value = cloudUrl;
+                sincronizar(false);
             }
             verificarSesion();
         });
 
+        // ==================== UTILIDADES ====================
+        function esc(t) { return String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+        // Ventas = montadas + facturadas. Efectivas = solo facturadas.
+        function resumen(pedidos, meses) {
+            const l = pedidos.filter(p => meses.includes(p.mes));
+            const f = l.filter(p => p.estado === 'Facturado'), m = l.filter(p => p.estado !== 'Facturado');
+            const suma = arr => arr.reduce((t, p) => t + p.monto, 0);
+            return { total: l.length, efectivas: f.length, pendientes: m.length, montoEfectivo: suma(f), montoPendiente: suma(m) };
+        }
+        function poblarSelectAnioNav() {
+            const anios = Object.keys(dbAnios).sort();
+            if (!dbAnios[anioActual] && anios.length) anioActual = anios[anios.length - 1];
+            const sel = document.getElementById('selAnioNav');
+            sel.innerHTML = '';
+            anios.forEach(a => sel.add(new Option(a, a)));
+            sel.value = anioActual;
+        }
+        function cambiarAnio(a) {
+            if (!dbAnios[a]) return;
+            anioActual = a;
+            localStorage.setItem('geovision_anio_activo', a);
+            vistaActual = "main";
+            cancelarEdicion();
+            actualizarSistema();
+        }
+
+        // ==================== NUBE: SINCRONIZACIÓN AUTOMÁTICA CON FUSIÓN ====================
+        function normalizarDB(db) {
+            const out = {};
+            if (!db || typeof db !== 'object' || Array.isArray(db)) return out;
+            Object.keys(db).sort().forEach(a => {
+                const d = db[a];
+                if (!d || typeof d !== 'object') return;
+                const elim = {};
+                Object.keys(d.eliminados || {}).sort().forEach(k => elim[k] = d.eliminados[k]);
+                out[a] = {
+                    metas: d.metas || {},
+                    configComision: d.configComision || { base: 2688000, tope: 4300800 },
+                    pedidos: (Array.isArray(d.pedidos) ? d.pedidos : []).filter(p => p && p.id !== undefined).sort((x, y) => x.id - y.id),
+                    eliminados: elim,
+                    cfgUpd: d.cfgUpd || 0
+                };
+            });
+            return out;
+        }
+        // Gana el registro con "upd" más reciente; en empate gana la nube. Los borrados se propagan con "eliminados".
+        function mergeDB(local, remoto) {
+            local = normalizarDB(local); remoto = normalizarDB(remoto);
+            const out = {};
+            new Set([...Object.keys(local), ...Object.keys(remoto)]).forEach(a => {
+                const L = local[a], R = remoto[a];
+                if (!L || !R) { out[a] = L || R; return; }
+                const base = L.cfgUpd > R.cfgUpd ? L : R;
+                const elim = { ...L.eliminados };
+                Object.keys(R.eliminados).forEach(k => { elim[k] = Math.max(elim[k] || 0, R.eliminados[k]); });
+                const mapa = new Map();
+                [...L.pedidos, ...R.pedidos].forEach(p => { const x = mapa.get(p.id); if (!x || (p.upd || 0) >= (x.upd || 0)) mapa.set(p.id, p); });
+                out[a] = { metas: base.metas, configComision: base.configComision, cfgUpd: base.cfgUpd, eliminados: elim,
+                           pedidos: [...mapa.values()].filter(p => !(elim[p.id] >= (p.upd || 0))) };
+            });
+            return normalizarDB(out);
+        }
+
+        let syncEnCurso = false, syncPendiente = false, syncTimer = null;
+        function setEstadoNube(texto, color) {
+            const i = document.getElementById('icoNube'), l = document.getElementById('lblEstadoNube');
+            if (!i || !l) return;
+            l.innerText = texto;
+            i.className = 'fa-solid fa-cloud ' + (color || '');
+        }
+        function guardarLocal() { localStorage.setItem('geovision_multianual_db', JSON.stringify(dbAnios)); }
+        function programarSync() {
+            if (!cloudUrl) return;
+            setEstadoNube('Pendiente…', 'text-yellow-400');
+            clearTimeout(syncTimer);
+            syncTimer = setTimeout(() => sincronizar(false), 1500);
+        }
         function guardarUrlNube() {
-            const urlInput = document.getElementById('inputCloudUrl').value.trim();
-            if(!urlInput) { showToast("Por favor ingresa un enlace válido.", "error"); return; }
-            cloudGetUrl = urlInput;
-            localStorage.setItem('geovision_cloud_url', cloudGetUrl);
-            sincronizarDesdeCloud(true);
+            const u = document.getElementById('inputCloudUrl').value.trim();
+            if (!u) { alert("Por favor ingresa un enlace válido."); return; }
+            cloudUrl = u;
+            localStorage.setItem('geovision_cloud_url', cloudUrl);
+            sincronizar(true);
         }
-
-        async function sincronizarDesdeCloud(mostrarAlerta = false) {
-            if (!cloudGetUrl) return;
-            let urlGet = cloudGetUrl;
-            if (apiKeyCloud && apiKeyCloud !== "TU_API_KEY_AQUI") {
-                urlGet = `${cloudGetUrl.split('?')[0]}?apiKey=${apiKeyCloud}`;
-            }
+        function copiarEnlaceVinculacion() {
+            if (!cloudUrl) { alert("Primero conecta la URL de la nube."); return; }
+            const link = location.href.split('#')[0] + '#cloud=' + encodeURIComponent(cloudUrl);
+            (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject())
+                .then(() => alert("Enlace copiado. Ábrelo en tu otro dispositivo y quedará vinculado. Trátalo como una clave: da acceso a tus datos."))
+                .catch(() => prompt("Copia este enlace:", link));
+        }
+        // Descarga la nube, fusiona con lo local y sube el resultado solo si hay algo nuevo.
+        async function sincronizar(manual = false) {
+            if (!cloudUrl) { if (manual) alert("Primero conecta la URL de la nube en Configuración."); return; }
+            if (syncEnCurso) { syncPendiente = true; return; }
+            syncEnCurso = true;
+            setEstadoNube('Sincronizando…', 'text-blue-400');
             try {
-                const response = await fetch(urlGet);
-                if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-                const data = await response.json();
-                
-                if (data && Object.keys(data).length > 0) {
-                    const localVersion = dbAnios[anioActual]?.version || 0;
-                    const cloudVersion = data[anioActual]?.version || 0;
-
-                    if (mostrarAlerta || cloudVersion > localVersion || !dbAnios[anioActual]) {
-                        dbAnios = data;
-                        localStorage.setItem('geovision_multianual_db', JSON.stringify(dbAnios));
-                        actualizarSistema();
-                        if(mostrarAlerta) showToast("¡Datos descargados y actualizados desde la nube!");
-                    } else if (mostrarAlerta) {
-                        showToast("La versión local ya se encuentra actualizada.");
-                    }
+                const resp = await fetch(cloudUrl, { cache: 'no-store' });
+                if (!resp.ok) throw new Error('GET ' + resp.status);
+                const remoto = await resp.json();
+                const firma = x => JSON.stringify(normalizarDB(x));
+                const fusion = mergeDB(dbAnios, remoto);
+                const cambioLocal = firma(fusion) !== firma(dbAnios);
+                const cambioNube = firma(fusion) !== firma(remoto);
+                dbAnios = fusion;
+                guardarLocal();
+                if (cambioNube) {
+                    const put = await fetch(cloudUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fusion) });
+                    if (!put.ok) throw new Error('PUT ' + put.status);
                 }
-            } catch (error) {
-                console.error("Error al sincronizar:", error);
-                if(mostrarAlerta) showToast("Error nube: " + error.message, "error");
+                if (cambioLocal && !document.getElementById('viewApp').classList.contains('hidden')) actualizarSistema();
+                setEstadoNube('Sincronizado ' + new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }), 'text-green-400');
+                if (manual) alert("¡Datos sincronizados con la nube!");
+            } catch (e) {
+                console.error("Error de sincronización:", e);
+                setEstadoNube('Sin conexión', 'text-red-400');
+                if (manual) alert("No se pudo sincronizar. Revisa tu conexión y la URL de la nube.");
+            } finally {
+                syncEnCurso = false;
+                if (syncPendiente) { syncPendiente = false; sincronizar(false); }
             }
         }
-
-        async function subirACloud() {
-            if (!cloudGetUrl) return;
-            let urlPut = cloudGetUrl;
-            if (apiKeyCloud && apiKeyCloud !== "TU_API_KEY_AQUI") {
-                urlPut = `${cloudGetUrl.split('?')[0]}?apiKey=${apiKeyCloud}`;
-            }
-            try {
-                const response = await fetch(urlPut, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(dbAnios)
-                });
-                if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-                console.log("Datos sincronizados en la nube exitosamente.");
-            } catch (error) {
-                console.error("Fallo la subida a la nube:", error);
-                showToast("Error al guardar en la nube: " + error.message, "error");
-            }
-        }
+        setInterval(() => { if (!document.hidden) sincronizar(false); }, 30000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) sincronizar(false); });
+        window.addEventListener('online', () => sincronizar(false));
 
         function guardarYRefrescar() {
-            if (!dbAnios[anioActual]) {
-                dbAnios[anioActual] = { version: 1, metas: {1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0,10:0,11:0,12:0}, configComision: {base:2688000, tope:4300800}, pedidos: [] };
-            }
-            dbAnios[anioActual].version = (dbAnios[anioActual].version || 0) + 1;
-            
-            localStorage.setItem('geovision_multianual_db', JSON.stringify(dbAnios));
+            guardarLocal();
             actualizarSistema();
-            subirACloud();
-            showToast("Datos guardados correctamente.");
+            programarSync();
         }
 
+        // ==================== LÓGICA GENERAL DE VISTAS ====================
         function verificarSesion() {
             if (ingenieroActual) {
                 document.getElementById('viewLanding').classList.add('hidden');
@@ -710,51 +771,36 @@
 
         function ingresarAlSistema() {
             const nombre = document.getElementById('inputIngeniero').value.trim();
-            const pass = document.getElementById('inputPassword').value.trim();
-            if (!nombre) { showToast("Por favor ingresa tu nombre.", "error"); return; }
-            
-            let savedPass = localStorage.getItem('geovision_pass') || "";
-            if (savedPass && pass !== savedPass) {
-                showToast("Contraseña incorrecta.", "error");
-                return;
-            }
-            if (!savedPass && pass) {
-                localStorage.setItem('geovision_pass', pass);
-            }
-
+            if (!nombre) { alert("Por favor ingresa tu nombre."); return; }
             ingenieroActual = nombre;
             anioActual = document.getElementById('selectLandingAnio').value;
             localStorage.setItem('geovision_ingeniero', ingenieroActual);
             localStorage.setItem('geovision_anio_activo', anioActual);
             verificarSesion();
-            showToast(`¡Bienvenido, ${ingenieroActual}!`);
         }
 
         function cerrarSesion() {
             localStorage.removeItem('geovision_ingeniero');
             ingenieroActual = "";
             verificarSesion();
-            showToast("Sesión cerrada.");
         }
 
         function reiniciarSistemaCompleto() {
-            if (confirm("⚠️ ¿Estás seguro de restablecer el sistema? Se borrarán todos los pedidos guardados.")) {
-                localStorage.removeItem('geovision_multianual_db');
+            if (confirm("⚠️ ¿Estás seguro? Se borrarán los pedidos y presupuestos de TODOS los años (también en la nube).")) {
+                const ahora = Date.now();
+                Object.values(dbAnios).forEach(d => {
+                    d.eliminados = d.eliminados || {};
+                    d.pedidos.forEach(p => d.eliminados[p.id] = ahora);
+                    d.pedidos = [];
+                    for (let i = 1; i <= 12; i++) d.metas[i] = 0;
+                    d.cfgUpd = ahora;
+                });
                 localStorage.removeItem('geovision_ingeniero');
-                localStorage.removeItem('geovision_anio_activo');
                 ingenieroActual = "";
-                dbAnios = {
-                    "2026": {
-                        version: 1,
-                        metas: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0 },
-                        configComision: { base: 2688000, tope: 4300800 },
-                        pedidos: []
-                    }
-                };
+                guardarLocal();
                 cerrarConfiguracion();
                 verificarSesion();
-                subirACloud();
-                showToast("Sistema restablecido por completo.");
+                programarSync();
             }
         }
 
@@ -800,11 +846,10 @@
             let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dbAnios, null, 2));
             let downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", `geovision_respaldo_ventas_${anioActual}.json`);
+            downloadAnchor.setAttribute("download", `geovision_respaldo_ventas_${anioActual}_${ingenieroActual.replace(/\s+/g, '_')}.json`);
             document.body.appendChild(downloadAnchor);
             downloadAnchor.click();
             downloadAnchor.remove();
-            showToast("Respaldo local descargado.");
         }
 
         function importarDatos(event) {
@@ -815,13 +860,13 @@
                 try {
                     let importedDb = JSON.parse(e.target.result);
                     if (importedDb) {
-                        dbAnios = importedDb;
+                        dbAnios = mergeDB(dbAnios, importedDb);
                         guardarYRefrescar();
-                        showToast("¡Configuración y datos importados con éxito!");
+                        alert("¡Configuración y datos importados con éxito!");
                         cerrarConfiguracion();
                         poblarSelectLandingAnios();
                     }
-                } catch(err) { showToast("Error al leer el archivo JSON.", "error"); }
+                } catch(err) { alert("Error al leer el archivo JSON de respaldo."); }
             };
             reader.readAsText(file);
         }
@@ -850,37 +895,34 @@
                 tituloPeriodo = `Reporte Ejecutivo - ${mesesNombres[param-1]} ${anioActual}`;
             }
 
-            filtrados = pedidos.filter(p => mesesPeriodo.includes(p.mes) && p.estado === 'Facturado');
+            const r = resumen(pedidos, mesesPeriodo);
             let metaPeriodo = mesesPeriodo.reduce((sum, m) => sum + (datos.metas[m] || 0), 0);
-            let ventaPeriodo = filtrados.reduce((sum, p) => sum + p.monto, 0);
-            let cumpPeriodo = metaPeriodo > 0 ? (ventaPeriodo / metaPeriodo) : 0;
+            let cumpPeriodo = metaPeriodo > 0 ? (r.montoEfectivo / metaPeriodo) : 0;
+            let proyectado = metaPeriodo > 0 ? ((r.montoEfectivo + r.montoPendiente) / metaPeriodo) : 0;
 
             document.getElementById('reporteSubTitulo').innerText = tituloPeriodo;
             document.getElementById('reporteInfoIngeniero').innerText = `Gestión Comercial generada para este período.`;
             document.getElementById('reporteModalMeta').innerText = formatoCOP.format(metaPeriodo);
-            document.getElementById('reporteModalVenta').innerText = formatoCOP.format(ventaPeriodo);
-            
+            document.getElementById('reporteModalVenta').innerText = formatoCOP.format(r.montoEfectivo);
+            document.getElementById('reporteModalPend').innerText = formatoCOP.format(r.montoPendiente);
             let badgeClass = cumpPeriodo >= 1 ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700';
-            document.getElementById('reporteModalCump').innerHTML = `<span class="px-4 py-1.5 rounded-full text-base font-bold ${badgeClass}">${(cumpPeriodo * 100).toFixed(1)}%</span>`;
-            document.getElementById('reporteConteoVentas').innerText = `${filtrados.length} facturas vinculadas`;
+            document.getElementById('reporteModalCump').innerHTML = `<span class="px-4 py-1.5 rounded-full text-base font-bold ${badgeClass}">${(cumpPeriodo * 100).toFixed(1)}%</span><p class="text-xs text-slate-500 mt-2">Proyectado si se factura lo pendiente: <b>${(proyectado * 100).toFixed(1)}%</b></p>`;
+            document.getElementById('reporteConteoVentas').innerText = `${r.total} ventas: ${r.efectivas} facturadas (efectivas) · ${r.pendientes} pendientes por facturar`;
 
-            const tbody = document.getElementById('tablaReporteDetalle');
-            tbody.innerHTML = '';
-            if (filtrados.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="px-5 py-6 text-center font-semibold text-slate-400">No hay ventas facturadas registradas para este período.</td></tr>';
-            } else {
-                filtrados.forEach(p => {
-                    tbody.innerHTML += `
-                        <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="px-5 py-3 font-semibold text-slate-700">${mesesNombres[p.mes - 1]}</td>
-                            <td class="px-5 py-3 font-black text-slate-800">${p.numero}</td>
-                            <td class="px-5 py-3">${p.cliente}</td>
-                            <td class="px-5 py-3 font-bold text-blue-700">${formatoCOP.format(p.monto)}</td>
-                            <td class="px-5 py-3"><span class="px-2.5 py-1 text-xs rounded-full font-bold bg-green-100 text-green-700">${p.estado}</span></td>
-                        </tr>
-                    `;
-                });
-            }
+            const enPeriodo = pedidos.filter(p => mesesPeriodo.includes(p.mes)).sort((x, y) => x.mes - y.mes);
+            const fact = enPeriodo.filter(p => p.estado === 'Facturado'), pend = enPeriodo.filter(p => p.estado !== 'Facturado');
+            const seccion = (titulo, lista, color, etiqueta, total) => lista.length === 0 ? '' :
+                `<tr class="bg-${color}-50"><td colspan="5" class="px-5 py-2 text-xs font-black uppercase text-${color}-800">${titulo} (${lista.length})</td></tr>` +
+                lista.map(p => `<tr class="hover:bg-slate-50 transition-colors">
+                    <td class="px-5 py-3 font-semibold text-slate-700">${mesesNombres[p.mes - 1]}</td>
+                    <td class="px-5 py-3 font-black text-slate-800">${esc(p.numero)}</td>
+                    <td class="px-5 py-3">${esc(p.cliente)}</td>
+                    <td class="px-5 py-3 font-bold text-slate-800">${formatoCOP.format(p.monto)}</td>
+                    <td class="px-5 py-3"><span class="px-2.5 py-1 text-xs rounded-full font-bold bg-${color}-100 text-${color}-700">${etiqueta}</span></td></tr>`).join('') +
+                `<tr class="bg-slate-50"><td colspan="3" class="px-5 py-2 text-right text-xs font-bold uppercase text-slate-500">Subtotal</td><td colspan="2" class="px-5 py-2 font-black text-slate-800">${formatoCOP.format(total)}</td></tr>`;
+            document.getElementById('tablaReporteDetalle').innerHTML = enPeriodo.length === 0
+                ? '<tr><td colspan="5" class="px-5 py-6 text-center font-semibold text-slate-400">No hay ventas registradas para este período.</td></tr>'
+                : seccion('Ventas facturadas (efectivas)', fact, 'green', 'Facturado', r.montoEfectivo) + seccion('Pendientes por facturar', pend, 'yellow', 'Pendiente por facturar', r.montoPendiente);
             document.getElementById('modalDetallePeriodo').classList.remove('hidden');
             renderizarGraficoDona('chartReporteModal', cumpPeriodo);
         }
@@ -1000,7 +1042,7 @@
         }
 
         function actualizarSistema() {
-            document.getElementById('lblAnioActivo').innerText = anioActual;
+            poblarSelectAnioNav();
             document.getElementById('printAnioNombre').innerText = anioActual;
             document.querySelectorAll('.printAnioModal').forEach(el => el.innerText = anioActual);
 
@@ -1038,7 +1080,10 @@
 
             document.getElementById('mainVentaAnual').innerText = formatoCOP.format(ventaAnual);
             document.getElementById('mainMetaAnual').innerText = formatoCOP.format(metaAnual);
-            document.getElementById('mainConteoAnual').innerText = conteoAnual;
+            const rA = resumen(pedidos, [1,2,3,4,5,6,7,8,9,10,11,12]);
+            document.getElementById('mainConteoAnual').innerText = rA.total;
+            document.getElementById('mainEfectAnual').innerText = rA.efectivas;
+            document.getElementById('mainPendAnual').innerText = formatoCOP.format(rA.montoPendiente);
             document.getElementById('mainCumpAnualBadge').innerText = (cumpAnual * 100).toFixed(1) + '%';
             document.getElementById('mainComisionAnual').innerText = formatoCOP.format(comisionAnualTotal);
             renderizarGraficoDona('chartAnio', cumpAnual);
@@ -1050,7 +1095,8 @@
             let cumpS1 = metaS1 > 0 ? (ventaS1 / metaS1) : 0;
             document.getElementById('mainVentaS1').innerText = formatoCOP.format(ventaS1);
             document.getElementById('mainMetaS1').innerText = formatoCOP.format(metaS1);
-            document.getElementById('mainConteos1').innerText = conteoS1;
+            document.getElementById('mainConteos1').innerText = resumen(pedidos, [1,2,3,4,5,6]).total;
+            document.getElementById('mainEfectS1').innerText = conteoS1;
             document.getElementById('mainCumpS1').innerText = (cumpS1 * 100).toFixed(1) + '%';
             renderizarGraficoDona('chartS1', cumpS1);
 
@@ -1061,7 +1107,8 @@
             let cumpS2 = metaS2 > 0 ? (ventaS2 / metaS2) : 0;
             document.getElementById('mainVentaS2').innerText = formatoCOP.format(ventaS2);
             document.getElementById('mainMetaS2').innerText = formatoCOP.format(metaS2);
-            document.getElementById('mainConteo2').innerText = conteoS2;
+            document.getElementById('mainConteo2').innerText = resumen(pedidos, [7,8,9,10,11,12]).total;
+            document.getElementById('mainEfectS2').innerText = conteoS2;
             document.getElementById('mainCumpS2').innerText = (cumpS2 * 100).toFixed(1) + '%';
             renderizarGraficoDona('chartS2', cumpS2);
 
@@ -1082,21 +1129,23 @@
                 let cumpQ = metaQ > 0 ? (ventaQ / metaQ) : 0;
                 let brechaQ = ventaQ - metaQ;
                 let arrastreQ = calcularArrastreTrimestre(q.id, q.meses);
+                let rQ = resumen(pedidos, q.meses);
 
                 contenedorQ.innerHTML += `
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 transition-all hover:shadow-md space-y-2 group">
                         <div class="flex justify-between items-center">
-                            <span onclick="verTrimestre(${q.id})" class="font-bold text-slate-700 hover:text-blue-600 cursor-pointer">${q.nombre}</span>
+                            <span onclick="verTrimestre(${q.id})" class="font-bold text-slate-700 hover:text-blue-600 cursor-pointer" title="Gestionar meses de este trimestre">${q.nombre}</span>
                             <span class="text-xs font-bold px-2 py-0.5 rounded ${cumpQ >= 1 ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}">${(cumpQ * 100).toFixed(1)}%</span>
                         </div>
                         <div class="flex items-center justify-between">
                             <div class="text-xs text-slate-500 space-y-1">
                                 <div class="flex items-center gap-1.5 bg-white p-1.5 rounded border border-slate-200 shadow-sm">
-                                    <span class="font-bold text-slate-700 flex items-center gap-1"><i class="fa-solid fa-bag-shopping text-blue-600"></i> ${conteoQ} ventas</span>
+                                    <span class="font-bold text-slate-700 flex items-center gap-1"><i class="fa-solid fa-bag-shopping text-blue-600"></i> ${rQ.total} ventas · ${conteoQ} efectivas</span>
                                     <button onclick="abrirDetallePeriodo('trimestre', ${q.id})" class="no-print font-bold text-blue-600 hover:underline ml-1 flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-file-contract"></i> Reporte</button>
                                 </div>
                                 <p>Meta: <span class="font-semibold text-slate-700">${formatoCOP.format(metaQ)}</span></p>
-                                <p>Venta: <span class="font-semibold text-slate-700">${formatoCOP.format(ventaQ)}</span></p>
+                                <p>Venta efectiva: <span class="font-semibold text-slate-700">${formatoCOP.format(ventaQ)}</span></p>
+                                <p>Pendiente: <span class="font-semibold text-yellow-600">${formatoCOP.format(rQ.montoPendiente)}</span></p>
                             </div>
                             <div class="w-16 h-16 relative flex-shrink-0 drop-shadow-2xs">
                                 <canvas id="chartQ_${q.id}"></canvas>
@@ -1162,7 +1211,7 @@
             let conteoQ = facturadosQ.length;
             let cumpQ = metaQ > 0 ? (ventaQ / metaQ) : 0;
 
-            document.getElementById('qTitle').innerText = `Detalle de ${qInfo.nombre} (${conteoQ} ventas facturadas)`;
+            document.getElementById('qTitle').innerText = `Detalle de ${qInfo.nombre} (${resumen(pedidos, qInfo.meses).total} ventas · ${conteoQ} efectivas)`;
             let badge = document.getElementById('qBadge');
             badge.innerText = `Cumplimiento Q: ${(cumpQ * 100).toFixed(1)}%`;
             badge.className = `px-3 py-1 text-xs rounded-full font-bold ${cumpQ >= 1 ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`;
@@ -1174,6 +1223,7 @@
                 let facturadosMes = pedidos.filter(p => p.mes === m && p.estado === 'Facturado');
                 let ventaM = facturadosMes.reduce((s, p) => s + p.monto, 0);
                 let conteoM = facturadosMes.length;
+                let rM = resumen(pedidos, [m]);
                 let cumpM = metaM > 0 ? (ventaM / metaM) : 0;
                 container.innerHTML += `
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 transition-all hover:shadow-md space-y-3 group">
@@ -1184,11 +1234,12 @@
                         <div class="flex items-center justify-between">
                             <div class="text-xs text-slate-500 space-y-1.5">
                                 <div class="flex items-center gap-1.5 bg-slate-50 p-2 rounded border border-slate-200 shadow-sm">
-                                    <span class="font-bold text-slate-700 flex items-center gap-1"><i class="fa-solid fa-bag-shopping text-blue-600"></i> ${conteoM} ventas</span>
+                                    <span class="font-bold text-slate-700 flex items-center gap-1"><i class="fa-solid fa-bag-shopping text-blue-600"></i> ${rM.total} ventas · ${conteoM} efectivas</span>
                                     <button onclick="abrirDetallePeriodo('mes', ${m})" class="no-print font-bold text-blue-600 hover:underline ml-1 flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-file-contract"></i> Reporte</button>
                                 </div>
                                 <p>Meta: <span class="font-semibold text-slate-700">${formatoCOP.format(metaM)}</span></p>
-                                <p>Facturado: <span class="font-semibold text-slate-700">${formatoCOP.format(ventaM)}</span></p>
+                                <p>Venta efectiva: <span class="font-semibold text-slate-700">${formatoCOP.format(ventaM)}</span></p>
+                                <p>Pendiente: <span class="font-semibold text-yellow-600">${formatoCOP.format(rM.montoPendiente)}</span></p>
                             </div>
                             <div class="w-20 h-20 relative flex-shrink-0 drop-shadow-sm">
                                 <canvas id="chartMes_${m}"></canvas>
@@ -1222,15 +1273,15 @@
             document.getElementById('lblMetaMes').innerText = formatoCOP.format(metaActual);
             document.getElementById('mBaseLbl').innerText = formatoCOP.format(cfg.base);
 
-            // Preseleccionar el mes actual en el selector del formulario
-            document.getElementById('selectMesPedido').value = mesSeleccionado;
-
             const pedidosMes = pedidos.filter(p => p.mes === mesSeleccionado);
             let facturadosMes = pedidosMes.filter(p => p.estado === 'Facturado');
             let facturado = facturadosMes.reduce((s, p) => s + p.monto, 0);
             let conteoMes = facturadosMes.length;
 
-            document.getElementById('lblConteoMes').innerText = conteoMes;
+            const rMes = resumen(pedidos, [mesSeleccionado]);
+            document.getElementById('lblConteoMes').innerText = rMes.total;
+            document.getElementById('lblEfectMes').innerText = conteoMes;
+            document.getElementById('mKpiPend').innerText = formatoCOP.format(rMes.montoPendiente);
             let metaM = metas[mesSeleccionado] || 1;
             let cumpReal = metaM > 0 ? (facturado / metaM) : 0;
             let resComision = calcularComisionMes(cumpReal, cfg);
@@ -1254,19 +1305,19 @@
                 pedidosMes.forEach(p => {
                     let badge = p.estado === 'Facturado' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700';
                     let btnEstado = p.estado === 'Montado' 
-                        ? `<button onclick="cambiarEstado(${p.id}, 'Facturado')" class="text-blue-500 hover:text-blue-700 mr-3 cursor-pointer" title="Facturar"><i class="fa-solid fa-check-double"></i></button>`
-                        : `<button onclick="cambiarEstado(${p.id}, 'Montado')" class="text-slate-400 hover:text-slate-600 mr-3 cursor-pointer" title="Pipeline"><i class="fa-solid fa-rotate-left"></i></button>`;
+                        ? `<button onclick="cambiarEstado(${p.id}, 'Facturado')" class="text-blue-500 hover:text-blue-700 mr-3" title="Facturar"><i class="fa-solid fa-check-double"></i></button>`
+                        : `<button onclick="cambiarEstado(${p.id}, 'Montado')" class="text-slate-400 hover:text-slate-600 mr-3" title="Pipeline"><i class="fa-solid fa-rotate-left"></i></button>`;
 
                     tbody.innerHTML += `
                         <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="px-6 py-4 font-bold text-slate-700">${p.numero}</td>
-                            <td class="px-6 py-4">${p.cliente}</td>
+                            <td class="px-6 py-4 font-bold text-slate-700">${esc(p.numero)}</td>
+                            <td class="px-6 py-4">${esc(p.cliente)}</td>
                             <td class="px-6 py-4 font-semibold">${formatoCOP.format(p.monto)}</td>
                             <td class="px-6 py-4"><span class="px-2 py-1 text-xs rounded-full font-bold ${badge}">${p.estado}</span></td>
                             <td class="px-6 py-4 text-right whitespace-nowrap no-print">
-                                <button onclick="editarPedido(${p.id})" class="text-indigo-500 hover:text-indigo-700 mr-3 cursor-pointer" title="Editar"><i class="fa-solid fa-pencil"></i></button>
+                                <button onclick="editarPedido(${p.id})" class="text-indigo-500 hover:text-indigo-700 mr-3" title="Editar"><i class="fa-solid fa-pencil"></i></button>
                                 ${btnEstado}
-                                <button onclick="eliminarPedido(${p.id})" class="text-red-400 hover:text-red-600 cursor-pointer" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+                                <button onclick="eliminarPedido(${p.id})" class="text-red-400 hover:text-red-600" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
                             </td>
                         </tr>
                     `;
@@ -1280,7 +1331,6 @@
             let num = document.getElementById('idPedido').value.toUpperCase();
             let cli = document.getElementById('cliente').value;
             let mnt = parseFloat(document.getElementById('monto').value);
-            let mesAsignado = parseInt(document.getElementById('selectMesPedido').value) || mesSeleccionado;
             let est = document.getElementById('estado').value;
 
             if (pedidoEditandoId !== null) {
@@ -1289,16 +1339,15 @@
                     datos.pedidos[idx].numero = num;
                     datos.pedidos[idx].cliente = cli;
                     datos.pedidos[idx].monto = mnt;
-                    datos.pedidos[idx].mes = mesAsignado; // Permite cambiar de mes al editar
                     datos.pedidos[idx].estado = est;
+                    datos.pedidos[idx].upd = Date.now();
                 }
                 cancelarEdicion();
             } else {
                 datos.pedidos.push({
-                    id: Date.now(), numero: num, cliente: cli, monto: mnt, mes: mesAsignado, estado: est
+                    id: Date.now(), numero: num, cliente: cli, monto: mnt, mes: mesSeleccionado, estado: est, upd: Date.now()
                 });
                 this.reset();
-                document.getElementById('selectMesPedido').value = mesSeleccionado;
             }
             guardarYRefrescar();
         });
@@ -1309,35 +1358,34 @@
                 document.getElementById('idPedido').value = p.numero;
                 document.getElementById('cliente').value = p.cliente;
                 document.getElementById('monto').value = p.monto;
-                document.getElementById('selectMesPedido').value = p.mes; // Carga el mes actual del pedido
                 document.getElementById('estado').value = p.estado;
                 pedidoEditandoId = id;
                 let btn = document.getElementById('btnGuardarPedido');
                 btn.innerText = "Actualizar";
-                btn.className = "w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-lg cursor-pointer";
+                btn.className = "w-full bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-lg";
                 document.getElementById('btnCancelarEdicion').classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
 
         function cancelarEdicion() {
             pedidoEditandoId = null;
             document.getElementById('formPedido').reset();
-            document.getElementById('selectMesPedido').value = mesSeleccionado;
             let btn = document.getElementById('btnGuardarPedido');
             btn.innerText = "Guardar";
-            btn.className = "w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg cursor-pointer";
+            btn.className = "w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg";
             document.getElementById('btnCancelarEdicion').classList.add('hidden');
         }
 
         function cambiarEstado(id, nuevoEst) {
             let p = dbAnios[anioActual].pedidos.find(item => item.id === id);
-            if(p) { p.estado = nuevoEst; guardarYRefrescar(); }
+            if(p) { p.estado = nuevoEst; p.upd = Date.now(); guardarYRefrescar(); }
         }
 
         function eliminarPedido(id) {
             if(confirm("¿Eliminar registro?")) {
                 let datos = dbAnios[anioActual];
+                datos.eliminados = datos.eliminados || {};
+                datos.eliminados[id] = Date.now();
                 datos.pedidos = datos.pedidos.filter(item => item.id !== id);
                 guardarYRefrescar();
                 if(pedidoEditandoId === id) cancelarEdicion();
@@ -1372,6 +1420,7 @@
             let datos = dbAnios[anioActual];
             datos.configComision.base = parseFloat(document.getElementById('paramBase').value) || 2688000;
             datos.configComision.tope = parseFloat(document.getElementById('paramTope').value) || 4300800;
+            datos.cfgUpd = Date.now();
             for(let i=1; i<=12; i++) {
                 let val = parseFloat(document.getElementById(`meta_mes_${i}`).value);
                 if(!isNaN(val)) datos.metas[i] = val;
@@ -1382,12 +1431,12 @@
 
         function crearNuevoAnio() {
             let a = document.getElementById('nuevoAnioInput').value.trim();
-            if(!a || isNaN(a)) { showToast("Año inválido", "error"); return; }
-            if(dbAnios[a]) { showToast("El año ya existe", "error"); return; }
+            if(!a || isNaN(a)) { alert("Año inválido"); return; }
+            if(dbAnios[a]) { alert("El año ya existe"); return; }
 
             let metasNuevas = {};
             for(let i=1; i<=12; i++) metasNuevas[i] = 0;
-            dbAnios[a] = { version: 1, metas: metasNuevas, configComision: { base: 2688000, tope: 4300800 }, pedidos: [] };
+            dbAnios[a] = { metas: metasNuevas, configComision: { base: 2688000, tope: 4300800 }, pedidos: [], eliminados: {}, cfgUpd: Date.now() };
             anioActual = a;
             localStorage.setItem('geovision_multianual_db', JSON.stringify(dbAnios));
             localStorage.setItem('geovision_anio_activo', anioActual);
@@ -1396,16 +1445,7 @@
             cerrarConfiguracion();
             poblarSelectLandingAnios();
             actualizarSistema();
-            subirACloud();
-            showToast(`Año ${a} creado exitosamente.`);
-        }
-
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(registrations => {
-                for(let registration of registrations) {
-                    registration.unregister();
-                }
-            });
+            programarSync();
         }
     </script>
 </body>
