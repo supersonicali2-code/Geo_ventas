@@ -180,8 +180,8 @@
                             <p class="text-sm font-black tabular-nums mt-0.5 text-rose-400" id="heroMesDif">$0</p>
                         </div>
                         <div class="grid grid-cols-2 sm:col-span-2 gap-2.5">
-                            <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
-                                <p class="text-[10px] text-slate-400 uppercase font-bold">Montado (Pipeline)</p>
+                            <div onclick="filtrarMontadosYDesplazar()" class="bg-white/5 hover:bg-white/10 active:scale-[0.98] transition-all cursor-pointer rounded-2xl p-3 border border-white/10" title="Ver pedidos montados">
+                                <p class="text-[10px] text-slate-400 uppercase font-bold flex items-center justify-between"><span>Montado (Pipeline)</span><i class="fa-solid fa-arrow-down text-[9px] text-amber-300"></i></p>
                                 <p class="text-sm font-bold text-amber-300 tabular-nums mt-0.5" id="heroMesPend">$0</p>
                             </div>
                             <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
@@ -192,50 +192,6 @@
                     </div>
                 </div>
 
-                <!-- Buscador Instantáneo y Filtros de Pedidos -->
-                <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-200 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-black text-slate-800 text-sm flex items-center gap-2">
-                                <span>Pedidos del Mes</span>
-                                <span id="contadorRegistros" class="bg-slate-100 text-slate-700 text-xs font-black px-2.5 py-0.5 rounded-full">0</span>
-                            </h3>
-                            <button onclick="abrirModalPedido()" class="no-print sm:hidden bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 shadow-sm">
-                                <i class="fa-solid fa-plus"></i> Agregar
-                            </button>
-                        </div>
-
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <div class="relative flex-1 sm:w-64">
-                                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
-                                <input type="text" id="inputBuscarPedido" oninput="renderizarListaPedidos()" placeholder="Buscar factura, cotización o cliente..." class="w-full pl-8 pr-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold outline-none focus:bg-white focus:ring-2 focus:ring-blue-500">
-                            </div>
-                            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
-                                <button onclick="setFiltroEstado('todos')" id="flt_todos" class="px-2.5 py-1 rounded-lg bg-white text-slate-800 shadow-2xs cursor-pointer">Todos</button>
-                                <button onclick="setFiltroEstado('Facturado')" id="flt_Facturado" class="px-2.5 py-1 rounded-lg text-slate-500 cursor-pointer">Facturados</button>
-                                <button onclick="setFiltroEstado('Montado')" id="flt_Montado" class="px-2.5 py-1 rounded-lg text-slate-500 cursor-pointer">Montados</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="listaPedidosMobile" class="sm:hidden space-y-2.5 pt-1"></div>
-
-                    <div class="hidden sm:block overflow-x-auto">
-                        <table class="w-full text-sm text-left text-slate-600">
-                            <thead class="text-[11px] text-slate-400 uppercase bg-slate-50 border-y border-slate-200">
-                                <tr>
-                                    <th class="px-4 py-3">Pedido / Factura</th>
-                                    <th class="px-4 py-3">Cotización</th>
-                                    <th class="px-4 py-3">Cliente</th>
-                                    <th class="px-4 py-3">Monto</th>
-                                    <th class="px-4 py-3">Estado</th>
-                                    <th class="px-4 py-3 text-right no-print">Acciones</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tablaPedidos" class="divide-y divide-slate-100"></tbody>
-                        </table>
-                    </div>
-                </div>
             </section>
 
             <!-- ==================== VISTA TAB 2: TRIMESTRE (Q1 - Q4) ==================== -->
@@ -278,8 +234,8 @@
                             <p class="text-sm font-black tabular-nums mt-0.5" id="heroQDif">$0</p>
                         </div>
                         <div class="grid grid-cols-2 sm:col-span-2 gap-2.5">
-                            <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
-                                <p class="text-[10px] text-slate-400 uppercase font-bold">Montado Q</p>
+                            <div onclick="filtrarMontadosYDesplazar()" class="bg-white/5 hover:bg-white/10 active:scale-[0.98] transition-all cursor-pointer rounded-2xl p-3 border border-white/10" title="Ver pedidos montados del trimestre">
+                                <p class="text-[10px] text-slate-400 uppercase font-bold flex items-center justify-between"><span>Montado Q</span><i class="fa-solid fa-arrow-down text-[9px] text-amber-300"></i></p>
                                 <p class="text-sm font-bold text-amber-300 tabular-nums mt-0.5" id="heroQPend">$0</p>
                             </div>
                             <div class="bg-white/5 rounded-2xl p-3 border border-white/10">
@@ -295,6 +251,11 @@
 
             <!-- ==================== VISTA TAB 3: SEMESTRE (S1 vs S2) ==================== -->
             <section id="sec_semestre" class="hidden space-y-4 animate-slide-up">
+                <div class="grid grid-cols-3 gap-2 bg-white p-2 rounded-2xl shadow-sm border border-slate-200">
+                    <button onclick="seleccionarSemestreTab(0)" id="sTab_0" class="py-2 rounded-xl text-xs font-black transition-all cursor-pointer">Ambos (S1 + S2)</button>
+                    <button onclick="seleccionarSemestreTab(1)" id="sTab_1" class="py-2 rounded-xl text-xs font-black transition-all cursor-pointer">Semestre 1</button>
+                    <button onclick="seleccionarSemestreTab(2)" id="sTab_2" class="py-2 rounded-xl text-xs font-black transition-all cursor-pointer">Semestre 2</button>
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="contenedorSemestres"></div>
             </section>
 
@@ -331,8 +292,8 @@
                             <p class="text-base font-black tabular-nums mt-0.5" id="heroAnioDif">$0</p>
                         </div>
                         <div class="grid grid-cols-2 sm:col-span-2 gap-3">
-                            <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
-                                <p class="text-[10px] text-slate-400 uppercase font-bold">Pendiente (Montado)</p>
+                            <div onclick="filtrarMontadosYDesplazar()" class="bg-white/5 hover:bg-white/10 active:scale-[0.98] transition-all cursor-pointer rounded-2xl p-3.5 border border-white/10" title="Ver pedidos montados del año">
+                                <p class="text-[10px] text-slate-400 uppercase font-bold flex items-center justify-between"><span>Pendiente (Montado)</span><i class="fa-solid fa-arrow-down text-[9px] text-amber-300"></i></p>
                                 <p class="text-base font-bold text-amber-300 tabular-nums mt-0.5" id="heroAnioPend">$0</p>
                             </div>
                             <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10">
@@ -350,6 +311,60 @@
                     </div>
                 </div>
             </section>
+            <!-- ==================== PANEL UNIFICADO DE BÚSQUEDA Y PEDIDOS (MES / Q / SEMESTRE / AÑO) ==================== -->
+            <div class="bg-white p-4 rounded-3xl shadow-sm border border-slate-200 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-black text-slate-800 text-sm flex items-center gap-2">
+                            <span id="tituloListaPedidos">Pedidos del Mes</span>
+                            <span id="contadorRegistros" class="bg-slate-100 text-slate-700 text-xs font-black px-2.5 py-0.5 rounded-full">0</span>
+                        </h3>
+                        <button onclick="abrirModalPedido()" class="no-print sm:hidden bg-blue-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-plus"></i> Agregar
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <div class="relative flex-1 sm:w-72">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="inputBuscarPedido" oninput="renderizarListaPedidos()" placeholder="Buscar factura, cotización o cliente..." class="w-full pl-8 pr-7 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold outline-none focus:bg-white focus:ring-2 focus:ring-blue-500">
+                            <button type="button" id="btnLimpiarBusqueda" onclick="limpiarBusquedaPedidos()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-[11px] font-bold">
+                            <button onclick="setFiltroEstado('todos')" id="flt_todos" class="px-2.5 py-1 rounded-lg bg-white text-slate-800 shadow-2xs cursor-pointer">Todos (<span id="cnt_todos">0</span>)</button>
+                            <button onclick="setFiltroEstado('Facturado')" id="flt_Facturado" class="px-2.5 py-1 rounded-lg text-slate-500 cursor-pointer">Facturados (<span id="cnt_Facturado">0</span>)</button>
+                            <button onclick="setFiltroEstado('Montado')" id="flt_Montado" class="px-2.5 py-1 rounded-lg text-slate-500 cursor-pointer">Montados (<span id="cnt_Montado">0</span>)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen rápido de resultados filtrados cuando hay búsqueda activa -->
+                <div id="barraResumenFiltro" class="hidden bg-blue-50/80 border border-blue-200/80 px-3.5 py-2 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="font-bold text-blue-900" id="lblResumenFiltroTexto">Mostrando resultados</span>
+                    <span class="font-black text-blue-950 tabular-nums" id="lblResumenFiltroMonto">$0</span>
+                </div>
+
+                <div id="listaPedidosMobile" class="sm:hidden space-y-2.5 pt-1"></div>
+
+                <div class="hidden sm:block overflow-x-auto max-h-[540px]">
+                    <table class="w-full text-sm text-left text-slate-600">
+                        <thead class="text-[11px] text-slate-400 uppercase bg-slate-50 border-y border-slate-200 sticky top-0 z-10">
+                            <tr>
+                                <th class="px-4 py-3" id="thColMes">Mes</th>
+                                <th class="px-4 py-3">Pedido / Factura</th>
+                                <th class="px-4 py-3">Cotización</th>
+                                <th class="px-4 py-3">Cliente</th>
+                                <th class="px-4 py-3">Monto</th>
+                                <th class="px-4 py-3">Estado</th>
+                                <th class="px-4 py-3 text-right no-print">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaPedidos" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
         </main>
 
         <footer class="mt-8 py-4 text-center text-xs text-slate-400 font-medium">
@@ -646,6 +661,7 @@
 
         let tabActual = "mes";
         let trimestreSeleccionado = Math.ceil((new Date().getMonth() + 1) / 3);
+        let semestreSeleccionado = 0; // 0 = Ambos (S1 + S2), 1 = S1, 2 = S2
         let mesSeleccionado = new Date().getMonth() + 1;
         let filtroEstadoPedidos = "todos";
         let pedidoEditandoId = null;
@@ -2343,6 +2359,24 @@
             actualizarSistema();
         }
 
+        function seleccionarSemestreTab(sId) {
+            semestreSeleccionado = sId;
+            tabActual = "semestre";
+            actualizarSistema();
+        }
+
+        function limpiarBusquedaPedidos() {
+            const inp = document.getElementById('inputBuscarPedido');
+            if (inp) inp.value = '';
+            renderizarListaPedidos();
+        }
+
+        function filtrarMontadosYDesplazar() {
+            setFiltroEstado('Montado');
+            const panel = document.getElementById('tituloListaPedidos');
+            if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
         function calcularFactorLiquidacion(cump) {
             if (cump < 0.70) return 0.0;
             if (cump >= 1.0) return cump;
@@ -2480,6 +2514,8 @@
             else if (tabActual === 'trimestre') renderizarTabTrimestre();
             else if (tabActual === 'semestre') renderizarTabSemestre();
             else if (tabActual === 'anual') renderizarTabAnual();
+
+            renderizarListaPedidos();
         }
 
         function renderizarTabMes() {
@@ -2545,32 +2581,99 @@
         function renderizarListaPedidos() {
             const datos = dbAnios[anioActual];
             if (!datos) return;
-            const q = (document.getElementById('inputBuscarPedido')?.value || '').trim().toLowerCase();
-            let lista = datos.pedidos.filter(p => p.mes === mesSeleccionado);
-            if (filtroEstadoPedidos !== 'todos') lista = lista.filter(p => p.estado === filtroEstadoPedidos);
+            const inp = document.getElementById('inputBuscarPedido');
+            const q = (inp?.value || '').trim().toLowerCase();
+            const btnLimpiar = document.getElementById('btnLimpiarBusqueda');
+            if (btnLimpiar) btnLimpiar.classList.toggle('hidden', q.length === 0);
+
+            let mesesAlcance = [mesSeleccionado];
+            let tituloLista = `Pedidos de ${mesesNombres[mesSeleccionado - 1]}`;
+            let mostrarColMes = false;
+
+            if (tabActual === 'trimestre') {
+                mesesAlcance = trimestreSeleccionado === 1 ? [1,2,3] : trimestreSeleccionado === 2 ? [4,5,6] : trimestreSeleccionado === 3 ? [7,8,9] : [10,11,12];
+                tituloLista = `Pedidos Q${trimestreSeleccionado} (${anioActual})`;
+                mostrarColMes = true;
+            } else if (tabActual === 'semestre') {
+                if (semestreSeleccionado === 1) {
+                    mesesAlcance = [1,2,3,4,5,6];
+                    tituloLista = `Pedidos Semestre 1 (${anioActual})`;
+                } else if (semestreSeleccionado === 2) {
+                    mesesAlcance = [7,8,9,10,11,12];
+                    tituloLista = `Pedidos Semestre 2 (${anioActual})`;
+                } else {
+                    mesesAlcance = [1,2,3,4,5,6,7,8,9,10,11,12];
+                    tituloLista = `Pedidos S1 + S2 (${anioActual})`;
+                }
+                mostrarColMes = true;
+            } else if (tabActual === 'anual') {
+                mesesAlcance = [1,2,3,4,5,6,7,8,9,10,11,12];
+                tituloLista = `Todos los Pedidos (${anioActual})`;
+                mostrarColMes = true;
+            }
+
+            const elTituloLista = document.getElementById('tituloListaPedidos');
+            if (elTituloLista) elTituloLista.innerText = tituloLista;
+            const thColMes = document.getElementById('thColMes');
+            if (thColMes) thColMes.classList.toggle('hidden', !mostrarColMes);
+
+            let basePeriodo = datos.pedidos.filter(p => mesesAlcance.includes(p.mes));
             if (q) {
-                lista = lista.filter(p =>
+                basePeriodo = basePeriodo.filter(p =>
                     String(p.numero || '').toLowerCase().includes(q) ||
                     String(p.cotizacion || '').toLowerCase().includes(q) ||
-                    String(p.cliente || '').toLowerCase().includes(q)
+                    String(p.cliente || '').toLowerCase().includes(q) ||
+                    mesesNombres[p.mes - 1].toLowerCase().includes(q)
                 );
             }
 
+            const elCntTodos = document.getElementById('cnt_todos');
+            const elCntFact = document.getElementById('cnt_Facturado');
+            const elCntMont = document.getElementById('cnt_Montado');
+            if (elCntTodos) elCntTodos.innerText = basePeriodo.length;
+            if (elCntFact) elCntFact.innerText = basePeriodo.filter(p => p.estado === 'Facturado').length;
+            if (elCntMont) elCntMont.innerText = basePeriodo.filter(p => p.estado !== 'Facturado').length;
+
+            let lista = filtroEstadoPedidos === 'todos'
+                ? basePeriodo
+                : basePeriodo.filter(p => p.estado === filtroEstadoPedidos);
+            if (mostrarColMes) {
+                lista = [...lista].sort((a, b) => a.mes - b.mes || b.id - a.id);
+            }
+
             document.getElementById('contadorRegistros').innerText = lista.length;
+
+            // Mostrar barra resumen de total cuando hay búsqueda activa o filtro de estado
+            const barraResumen = document.getElementById('barraResumenFiltro');
+            if (barraResumen) {
+                if (q || filtroEstadoPedidos !== 'todos') {
+                    const sumaFiltrada = lista.reduce((s, p) => s + p.monto, 0);
+                    document.getElementById('lblResumenFiltroTexto').innerText = `${lista.length} ${lista.length === 1 ? 'resultado encontrado' : 'resultados encontrados'}`;
+                    document.getElementById('lblResumenFiltroMonto').innerText = `Total: ${formatoCOP.format(sumaFiltrada)}`;
+                    barraResumen.classList.remove('hidden');
+                } else {
+                    barraResumen.classList.add('hidden');
+                }
+            }
+
             const listaMobile = document.getElementById('listaPedidosMobile');
             const tbody = document.getElementById('tablaPedidos');
             listaMobile.innerHTML = '';
             tbody.innerHTML = '';
 
             if (lista.length === 0) {
-                listaMobile.innerHTML = '<div class="py-8 text-center text-xs text-slate-400 font-semibold">No hay pedidos que coincidan con el filtro.</div>';
-                tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center text-xs text-slate-400">No hay pedidos registrados.</td></tr>';
+                listaMobile.innerHTML = '<div class="py-8 text-center text-xs text-slate-400 font-semibold">No hay pedidos que coincidan con la búsqueda.</div>';
+                tbody.innerHTML = `<tr><td colspan="${mostrarColMes ? 7 : 6}" class="px-4 py-6 text-center text-xs text-slate-400">No hay pedidos que coincidan con la búsqueda.</td></tr>`;
                 return;
             }
 
             lista.forEach(p => {
                 const esFact = p.estado === 'Facturado';
                 const badge = esFact ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800';
+                const mesCorto = mesesNombres[p.mes - 1].substring(0, 3);
+                const mesBadge = mostrarColMes
+                    ? `<span class="text-[11px] font-black text-slate-700 bg-slate-200/80 px-2 py-0.5 rounded-lg">${mesCorto}</span>`
+                    : '';
                 const cotBadge = p.cotizacion
                     ? `<span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-lg">Cot: ${esc(p.cotizacion)}</span>`
                     : `<span class="text-[11px] text-slate-400 italic">Sin cot.</span>`;
@@ -2584,6 +2687,7 @@
                         <div class="flex justify-between items-start gap-2">
                             <div class="space-y-1">
                                 <div class="flex items-center gap-1.5 flex-wrap">
+                                    ${mesBadge}
                                     <span class="text-xs font-black text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded-lg">#${esc(p.numero)}</span>
                                     ${cotBadge}
                                 </div>
@@ -2604,6 +2708,7 @@
 
                 tbody.innerHTML += `
                     <tr class="hover:bg-slate-50 transition-colors">
+                        ${mostrarColMes ? `<td class="px-4 py-3 font-bold text-slate-600">${mesesNombres[p.mes - 1]}</td>` : ''}
                         <td class="px-4 py-3 font-black text-slate-800">#${esc(p.numero)}</td>
                         <td class="px-4 py-3">${cotBadge}</td>
                         <td class="px-4 py-3 font-semibold text-slate-700">${esc(p.cliente)}</td>
@@ -2681,6 +2786,10 @@
         function renderizarTabSemestre() {
             const datos = dbAnios[anioActual];
             if (!datos) return;
+            [0, 1, 2].forEach(s => {
+                const b = document.getElementById('sTab_' + s);
+                if (b) b.className = `py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${semestreSeleccionado === s ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-100'}`;
+            });
             const cont = document.getElementById('contenedorSemestres');
             cont.innerHTML = '';
             [
