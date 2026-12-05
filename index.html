@@ -209,13 +209,21 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-3 mt-6 pt-4 border-t border-slate-800 text-xs text-slate-300">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-4 border-t border-slate-800 text-xs text-slate-300">
                             <div>
                                 <p class="text-slate-400">Meta Anual:</p>
-                                <p class="font-bold text-white text-sm" id="mainMetaAnual">$0</p></div><div class="text-center"><p class="text-slate-400">Pendiente por facturar:</p><p class="font-bold text-green-300 text-sm" id="mainPendAnual">$0</p>
+                                <p class="font-bold text-white text-sm" id="mainMetaAnual">$0</p>
                             </div>
-                            <div class="text-right">
-                                <p class="text-slate-400">Comisión + Arrastre Real:</p>
+                            <div>
+                                <p class="text-slate-400">Diferencia entre meta y presupuesto:</p>
+                                <p class="font-black text-rose-400 text-sm" id="mainFaltaAnual">$0</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-400">En Pipeline (Montado):</p>
+                                <p class="font-bold text-green-300 text-sm" id="mainPendAnual">$0</p>
+                            </div>
+                            <div class="sm:text-right">
+                                <p class="text-slate-400">Comisión + Arrastre:</p>
                                 <p class="font-black text-yellow-400 text-sm" id="mainComisionAnual">$0</p>
                             </div>
                         </div>
@@ -242,6 +250,7 @@
                             <div>
                                 <h3 class="text-xl sm:text-2xl font-black text-slate-800" id="mainVentaS1">$0</h3>
                                 <p class="text-xs text-slate-500 mt-1">Meta S1: <span class="font-semibold text-slate-700" id="mainMetaS1">$0</span></p>
+                                <p class="text-xs text-slate-500 mt-0.5">Diferencia entre meta y presupuesto: <span class="font-bold text-rose-600" id="mainFaltaS1">$0</span></p>
                             </div>
                             <div class="w-20 h-20 relative flex-shrink-0 drop-shadow-sm">
                                 <canvas id="chartS1"></canvas>
@@ -267,6 +276,7 @@
                             <div>
                                 <h3 class="text-xl sm:text-2xl font-black text-slate-800" id="mainVentaS2">$0</h3>
                                 <p class="text-xs text-slate-500 mt-1">Meta S2: <span class="font-semibold text-slate-700" id="mainMetaS2">$0</span></p>
+                                <p class="text-xs text-slate-500 mt-0.5">Diferencia entre meta y presupuesto: <span class="font-bold text-rose-600" id="mainFaltaS2">$0</span></p>
                             </div>
                             <div class="w-20 h-20 relative flex-shrink-0 drop-shadow-sm">
                                 <canvas id="chartS2"></canvas>
@@ -351,7 +361,8 @@
                         <div>
                             <p class="text-xs font-bold text-slate-400 uppercase">Venta Efectiva (Mes)</p>
                             <h3 class="text-2xl font-black text-slate-800 mt-1" id="mKpiFacturado">$0</h3>
-                            <p class="text-sm mt-2 text-slate-600">Cumplimiento: <span id="mKpiPorcentaje" class="font-bold text-green-600">0%</span></p><p class="text-xs mt-1 text-yellow-600 font-semibold">Pendiente por facturar: <span id="mKpiPend">$0</span></p>
+                            <p class="text-xs mt-1.5 font-bold text-rose-600">Diferencia entre meta y presupuesto: <span id="mKpiFalta">$0</span></p>
+                            <p class="text-xs mt-1 text-slate-600">Cumplimiento: <span id="mKpiPorcentaje" class="font-bold text-green-600">0%</span> · <span class="text-yellow-600 font-semibold">Montado: <span id="mKpiPend">$0</span></span></p>
                         </div>
                         <div class="w-20 h-20 relative flex-shrink-0 drop-shadow-sm">
                             <canvas id="chartMesKpi"></canvas>
@@ -552,21 +563,25 @@
                 </div>
 
                 <!-- Tarjetas KPI Modal -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6 print:grid-cols-2 print:gap-3">
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-sm min-w-0">
-                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide">Meta / Presupuesto</p>
-                        <h3 class="text-lg sm:text-xl print:text-lg font-black text-slate-800 mt-1 tabular-nums whitespace-nowrap" id="reporteModalMeta">$0</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-6 print:grid-cols-3 print:gap-2.5">
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 shadow-sm min-w-0">
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Meta / Presupuesto</p>
+                        <h3 class="text-base sm:text-lg print:text-sm font-black text-slate-800 mt-1 tabular-nums whitespace-nowrap" id="reporteModalMeta">$0</h3>
                     </div>
-                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-200 shadow-sm min-w-0">
-                        <p class="text-[11px] font-bold text-blue-700 uppercase tracking-wide">Venta Efectiva (Facturada)</p>
-                        <h3 class="text-lg sm:text-xl print:text-lg font-black text-blue-900 mt-1 tabular-nums whitespace-nowrap" id="reporteModalVenta">$0</h3>
+                    <div class="bg-blue-50 p-3.5 rounded-xl border border-blue-200 shadow-sm min-w-0">
+                        <p class="text-[10px] font-bold text-blue-700 uppercase tracking-wide">Venta Efectiva (Facturada)</p>
+                        <h3 class="text-base sm:text-lg print:text-sm font-black text-blue-900 mt-1 tabular-nums whitespace-nowrap" id="reporteModalVenta">$0</h3>
                     </div>
-                    <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200 shadow-sm min-w-0">
-                        <p class="text-[11px] font-bold text-yellow-700 uppercase tracking-wide">Pendiente por facturar</p>
-                        <h3 class="text-lg sm:text-xl print:text-lg font-black text-yellow-900 mt-1 tabular-nums whitespace-nowrap" id="reporteModalPend">$0</h3>
+                    <div class="bg-rose-50 p-3.5 rounded-xl border border-rose-200 shadow-sm min-w-0" id="cardModalDiferencia">
+                        <p class="text-[10px] font-bold text-rose-700 uppercase tracking-wide" id="lblModalDiferencia">Diferencia entre meta y presupuesto</p>
+                        <h3 class="text-base sm:text-lg print:text-sm font-black text-rose-800 mt-1 tabular-nums whitespace-nowrap" id="reporteModalFalta">$0</h3>
                     </div>
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-center items-start min-w-0">
-                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-1.5">% Cumplimiento</p>
+                    <div class="bg-yellow-50 p-3.5 rounded-xl border border-yellow-200 shadow-sm min-w-0">
+                        <p class="text-[10px] font-bold text-yellow-700 uppercase tracking-wide">Pendiente por facturar</p>
+                        <h3 class="text-base sm:text-lg print:text-sm font-black text-yellow-900 mt-1 tabular-nums whitespace-nowrap" id="reporteModalPend">$0</h3>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-center items-start min-w-0">
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1">% Cumplimiento</p>
                         <div id="reporteModalCump"></div>
                     </div>
                 </div>
@@ -2602,8 +2617,22 @@
 
             document.getElementById('reporteSubTitulo').innerText = tituloPeriodo;
             document.getElementById('reporteInfoIngeniero').innerText = `Gestión Comercial generada para este período.`;
+            let difPeriodo = r.montoEfectivo - metaPeriodo;
             document.getElementById('reporteModalMeta').innerText = formatoCOP.format(metaPeriodo);
             document.getElementById('reporteModalVenta').innerText = formatoCOP.format(r.montoEfectivo);
+            const elModalFalta = document.getElementById('reporteModalFalta');
+            const cardModalDif = document.getElementById('cardModalDiferencia');
+            const lblModalDif = document.getElementById('lblModalDiferencia');
+            elModalFalta.innerText = (difPeriodo > 0 ? '+' : '') + formatoCOP.format(difPeriodo);
+            if (difPeriodo >= 0) {
+                cardModalDif.className = "bg-emerald-50 p-3.5 rounded-xl border border-emerald-200 shadow-sm min-w-0";
+                lblModalDif.className = "text-[10px] font-bold text-emerald-700 uppercase tracking-wide";
+                elModalFalta.className = "text-base sm:text-lg print:text-sm font-black text-emerald-800 mt-1 tabular-nums whitespace-nowrap";
+            } else {
+                cardModalDif.className = "bg-rose-50 p-3.5 rounded-xl border border-rose-200 shadow-sm min-w-0";
+                lblModalDif.className = "text-[10px] font-bold text-rose-700 uppercase tracking-wide";
+                elModalFalta.className = "text-base sm:text-lg print:text-sm font-black text-rose-800 mt-1 tabular-nums whitespace-nowrap";
+            }
             document.getElementById('reporteModalPend').innerText = formatoCOP.format(r.montoPendiente);
             let badgeClass = cumpPeriodo >= 1 ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700';
             document.getElementById('reporteModalCump').innerHTML = `<span class="px-4 py-1.5 rounded-full text-base font-bold ${badgeClass}">${(cumpPeriodo * 100).toFixed(1)}%</span><p class="text-xs text-slate-500 mt-2">Proyectado si se factura lo pendiente: <b>${(proyectado * 100).toFixed(1)}%</b></p>`;
@@ -2786,8 +2815,12 @@
             let cumpAnual = metaAnual > 0 ? (ventaAnual / metaAnual) : 0;
             let comisionAnualTotal = calcularComisionAnualTotal();
 
+            let difAnual = ventaAnual - metaAnual;
             document.getElementById('mainVentaAnual').innerText = formatoCOP.format(ventaAnual);
             document.getElementById('mainMetaAnual').innerText = formatoCOP.format(metaAnual);
+            const elFaltaAnual = document.getElementById('mainFaltaAnual');
+            elFaltaAnual.innerText = (difAnual > 0 ? '+' : '') + formatoCOP.format(difAnual);
+            elFaltaAnual.className = `font-black text-sm ${difAnual >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
             const rA = resumen(pedidos, [1,2,3,4,5,6,7,8,9,10,11,12]);
             document.getElementById('mainConteoAnual').innerText = rA.total;
             document.getElementById('mainEfectAnual').innerText = rA.efectivas;
@@ -2801,8 +2834,12 @@
             let ventaS1 = facturadosS1.reduce((s,p)=>s+p.monto,0);
             let conteoS1 = facturadosS1.length;
             let cumpS1 = metaS1 > 0 ? (ventaS1 / metaS1) : 0;
+            let difS1 = ventaS1 - metaS1;
             document.getElementById('mainVentaS1').innerText = formatoCOP.format(ventaS1);
             document.getElementById('mainMetaS1').innerText = formatoCOP.format(metaS1);
+            const elFaltaS1 = document.getElementById('mainFaltaS1');
+            elFaltaS1.innerText = (difS1 > 0 ? '+' : '') + formatoCOP.format(difS1);
+            elFaltaS1.className = `font-bold ${difS1 >= 0 ? 'text-green-600' : 'text-rose-600'}`;
             document.getElementById('mainConteos1').innerText = resumen(pedidos, [1,2,3,4,5,6]).total;
             document.getElementById('mainEfectS1').innerText = conteoS1;
             document.getElementById('mainCumpS1').innerText = (cumpS1 * 100).toFixed(1) + '%';
@@ -2813,8 +2850,12 @@
             let ventaS2 = facturadosS2.reduce((s,p)=>s+p.monto,0);
             let conteoS2 = facturadosS2.length;
             let cumpS2 = metaS2 > 0 ? (ventaS2 / metaS2) : 0;
+            let difS2 = ventaS2 - metaS2;
             document.getElementById('mainVentaS2').innerText = formatoCOP.format(ventaS2);
             document.getElementById('mainMetaS2').innerText = formatoCOP.format(metaS2);
+            const elFaltaS2 = document.getElementById('mainFaltaS2');
+            elFaltaS2.innerText = (difS2 > 0 ? '+' : '') + formatoCOP.format(difS2);
+            elFaltaS2.className = `font-bold ${difS2 >= 0 ? 'text-green-600' : 'text-rose-600'}`;
             document.getElementById('mainConteo2').innerText = resumen(pedidos, [7,8,9,10,11,12]).total;
             document.getElementById('mainEfectS2').innerText = conteoS2;
             document.getElementById('mainCumpS2').innerText = (cumpS2 * 100).toFixed(1) + '%';
@@ -2860,7 +2901,7 @@
                             </div>
                         </div>
                         <div class="text-xs text-slate-500 pt-1 border-t border-slate-200 space-y-1">
-                            <p>Brecha: <span class="font-semibold ${brechaQ >= 0 ? 'text-green-600' : 'text-red-500'}">${formatoCOP.format(brechaQ)}</span></p>
+                            <p>Diferencia entre meta y presupuesto: <span class="font-bold ${brechaQ >= 0 ? 'text-green-600' : 'text-rose-600'}">${(brechaQ > 0 ? '+' : '') + formatoCOP.format(brechaQ)}</span></p>
                             <p>Arrastre: <span class="font-bold text-green-600">${formatoCOP.format(arrastreQ)}</span></p>
                         </div>
                         <button onclick="verTrimestre(${q.id})" class="no-print w-full bg-slate-200 hover:bg-blue-600 hover:text-white text-slate-700 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">
@@ -2892,8 +2933,9 @@
                             <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${cumpM >= 1 ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}">${(cumpM * 100).toFixed(0)}%</span>
                         </div>
                         <div class="text-[11px] text-slate-500 space-y-1">
-                            <p class="flex justify-between"><span>M:</span> <span class="font-semibold text-slate-700">${formatoCOP.format(metaM)}</span></p>
-                            <p class="flex justify-between"><span>V:</span> <span class="font-semibold ${ventaM >= metaM ? 'text-green-600' : 'text-slate-700'}">${formatoCOP.format(ventaM)}</span></p>
+                            <p class="flex justify-between"><span>Meta:</span> <span class="font-semibold text-slate-700">${formatoCOP.format(metaM)}</span></p>
+                            <p class="flex justify-between"><span>Real:</span> <span class="font-semibold ${ventaM >= metaM ? 'text-green-600' : 'text-slate-700'}">${formatoCOP.format(ventaM)}</span></p>
+                            <p class="flex justify-between border-t border-slate-200/70 pt-0.5"><span>Dif.:</span> <span class="font-bold ${ventaM >= metaM ? 'text-green-600' : 'text-rose-600'}">${(ventaM - metaM > 0 ? '+' : '') + formatoCOP.format(ventaM - metaM)}</span></p>
                         </div>
                     </div>
                 `;
@@ -2919,7 +2961,8 @@
             let conteoQ = facturadosQ.length;
             let cumpQ = metaQ > 0 ? (ventaQ / metaQ) : 0;
 
-            document.getElementById('qTitle').innerText = `Detalle de ${qInfo.nombre} (${resumen(pedidos, qInfo.meses).total} ventas · ${conteoQ} efectivas)`;
+            let difQDetalle = ventaQ - metaQ;
+            document.getElementById('qTitle').innerText = `Detalle de ${qInfo.nombre} (${resumen(pedidos, qInfo.meses).total} ventas · ${conteoQ} efectivas) — Diferencia entre meta y presupuesto: ${(difQDetalle > 0 ? '+' : '') + formatoCOP.format(difQDetalle)}`;
             let badge = document.getElementById('qBadge');
             badge.innerText = `Cumplimiento Q: ${(cumpQ * 100).toFixed(1)}%`;
             badge.className = `px-3 py-1 text-xs rounded-full font-bold ${cumpQ >= 1 ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`;
@@ -2947,7 +2990,8 @@
                                 </div>
                                 <p>Meta: <span class="font-semibold text-slate-700">${formatoCOP.format(metaM)}</span></p>
                                 <p>Venta efectiva: <span class="font-semibold text-slate-700">${formatoCOP.format(ventaM)}</span></p>
-                                <p>Pendiente: <span class="font-semibold text-yellow-600">${formatoCOP.format(rM.montoPendiente)}</span></p>
+                                <p>Diferencia entre meta y presupuesto: <span class="font-bold ${ventaM >= metaM ? 'text-green-600' : 'text-rose-600'}">${(ventaM - metaM > 0 ? '+' : '') + formatoCOP.format(ventaM - metaM)}</span></p>
+                                <p>Pendiente (Montado): <span class="font-semibold text-yellow-600">${formatoCOP.format(rM.montoPendiente)}</span></p>
                             </div>
                             <div class="w-20 h-20 relative flex-shrink-0 drop-shadow-sm">
                                 <canvas id="chartMes_${m}"></canvas>
@@ -2998,7 +3042,13 @@
             let tMeses = tIdx === 1 ? [1,2,3] : tIdx === 2 ? [4,5,6] : tIdx === 3 ? [7,8,9] : [10,11,12];
             let arrastreQ = calcularArrastreTrimestre(tIdx, tMeses);
 
+            let difMes = facturado - metaActual;
             document.getElementById('mKpiFacturado').innerText = formatoCOP.format(facturado);
+            const elFaltaMes = document.getElementById('mKpiFalta');
+            if (elFaltaMes) {
+                elFaltaMes.innerText = (difMes > 0 ? '+' : '') + formatoCOP.format(difMes);
+                elFaltaMes.parentElement.className = `text-xs mt-1.5 font-bold ${difMes >= 0 ? 'text-green-600' : 'text-rose-600'}`;
+            }
             document.getElementById('mKpiPorcentaje').innerText = (cumpReal * 100).toFixed(1) + '%';
             document.getElementById('mKpiComision').innerText = formatoCOP.format(resComision.comisionMes);
             document.getElementById('mKpiArrastreTrimestre').innerText = formatoCOP.format(arrastreQ);
